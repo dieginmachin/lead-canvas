@@ -20,6 +20,10 @@ Goal: the lead sees real work on their own brand, enough to trust it, not enough
 7. **Publish.** Commit and push to `main` (Diego asked for this repo to be public; confirm before the first push of each new lead). GitHub Pages serves it at `https://dieginmachin.github.io/lead-canvas/<slug>/` within a minute or two. Open the URL to confirm.
 8. **Draft the reply** (never send): short, in Diego's voice, the link, 3 bullets of what they will see, the booking link, and attach `shots/overview.jpg` and `shots/audit.jpg`.
 
+## Batch
+
+When Diego gives a list or a CSV of leads: run `node scripts/batch.mjs <file>`, then do steps 2 to 6 for each lead it lists as "needs filling" or "needs welcome email", one lead at a time, in the CSV's order. Ask once for the subscribe email and use it for all of them. At the end, run `node scripts/batch.mjs <file> --build`, show a table of slug, status and link, and draft one reply per ready lead (never send). Confirm before pushing.
+
 ## Rules
 
 - Everything in this repo is public, including each lead's `lead.json`. Never put private data in it: no personal emails other than the brand's public sender, no phone numbers, no real coupon codes, no tracking links.

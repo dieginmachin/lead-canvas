@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #0a0a0a; background: #f4f2ee; }
+    .w { display: inline-block; }
+    .x-ac { position: absolute; left: 0; top: 0; opacity: 0; }
+    .x-ac svg { display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+    .x-ac span { position: absolute; left: 34px; top: 40px; padding: 7px 14px; border-radius: 6px 18px 18px 18px; font: 600 28px/1 "Inter", sans-serif; white-space: nowrap; }
+    .x-cursor { position: absolute; left: 0; top: 0; z-index: 50; opacity: 0; }
+    .x-cursor svg { display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.28)); }
+
+    #ec-ground { position: absolute; inset: 0; background: #f4f2ee; background-image: radial-gradient(rgba(10,10,10,.08) 1.5px, transparent 1.5px); background-size: 30px 30px; }
+    #ec-lock { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; align-items: center; gap: 30px; }
+    #ec-mark { width: 124px; height: 124px; }
+    #ec-word { font: 900 112px/1 "Inter"; letter-spacing: -0.04em; white-space: nowrap; }
+    #ec-sub { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 700 56px/1.1 "Inter"; letter-spacing: -0.025em; color: #0a0a0a; }
+    #ec-sub .m { color: #6b6f76; }
+    #ec-cta { position: absolute; left: 50%; top: 660px; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; padding: 26px 40px; border-radius: 99px; background: #0a0a0a; color: #fff;
+      font: 600 40px "Inter"; letter-spacing: -0.01em; white-space: nowrap; box-shadow: 0 20px 50px rgba(10,10,10,.2); }
+    #ec-cta-in { display: flex; align-items: center; gap: 18px; }
+    #ec-cta b { width: 52px; height: 52px; border-radius: 50%; background: #2FB36F; display: grid; place-items: center; }
+    #ec-note { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font: 500 30px "JetBrains Mono"; color: #6b6f76; }
+
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap >
+
+    <div id="ec-ground"></div>
+    <div id="ec-lock"><div id="ec-mark"><svg viewBox="0 0 100 100" width="100%" height="100%"><rect class="mk-bg" width="100" height="100" rx="28" fill="#0a0a0a"/>
+<rect class="mk-t" x="22" y="22" width="25" height="25" rx="6" fill="#fff"/><rect class="mk-t" x="53" y="22" width="25" height="25" rx="6" fill="#2FB36F"/>
+<rect class="mk-t" x="22" y="53" width="25" height="25" rx="6" fill="#2FB36F"/><rect class="mk-t" x="53" y="53" width="25" height="25" rx="6" fill="#fff" fill-opacity=".35"/></svg></div><div id="ec-word">Lead Canvas</div></div>
+    <div id="ec-sub"><span class="w">Free</span> <span class="w">and</span> <span class="w">open</span> <span class="w">source.</span></div>
+    <div id="ec-cta"><div id="ec-cta-in"><span>halloftemplates.com/lead-canvas</span><b><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div></div>
+    <div id="ec-note">MIT · runs in Claude Code · one lead or a batch</div>
+    <div class="x-cursor" id="ec-cur"><svg width="64" height="88" viewBox="0 0 22 31"><path d="M1.5 1.5v24.6l6-6 4.2 9.6 4.4-1.9-4.1-9.4h8.6z" fill="#0a0a0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="endcard"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const words = (sel, at, gap = 0.07) => $$(sel + ' .w').forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out' }, at + i * gap));
+      const press = (sel, at) => tl.to(sel, { scale: 0.86, duration: 0.08, ease: 'power2.out' }, at).to(sel, { scale: 1, duration: 0.14, ease: 'power2.out' }, at + 0.08);
+
+      tl.fromTo('#ec-cur', { x: 1900, y: 820, opacity: 1 }, { x: 720, y: 420, duration: 0.7, ease: 'power3.inOut' }, 0.0);
+      press('#ec-cur svg', 0.72);
+      tl.fromTo('#ec-mark', { scale: 0, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.65, ease: 'back.out(1.9)' }, 0.78);
+      $$('#ec-mark .mk-t').forEach((t, i) => tl.fromTo(t, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.4, ease: 'back.out(2.4)' }, 0.95 + i * 0.07));
+      tl.fromTo('#ec-word', { clipPath: 'inset(0 100% 0 0)', x: -24 }, { clipPath: 'inset(0 0% 0 0)', x: 0, duration: 0.6, ease: 'expo.out' }, 1.0);
+      tl.to('#ec-cur', { x: 1460, y: 760, duration: 0.8, ease: 'power3.inOut' }, 1.2);
+      words('#ec-sub', 1.75, 0.09);
+      tl.fromTo('#ec-cta-in', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out' }, 2.5);
+      tl.fromTo('#ec-cta', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 2.5);
+      tl.fromTo('#ec-note', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 3.1);
+      tl.to('#ec-cur', { x: 1318, y: 716, duration: 0.7, ease: 'power3.inOut' }, 3.4);
+
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

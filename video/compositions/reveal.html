@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #0a0a0a; background: #1e1e1e; }
+    .w { display: inline-block; }
+    .x-ac { position: absolute; left: 0; top: 0; opacity: 0; }
+    .x-ac svg { display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+    .x-ac span { position: absolute; left: 34px; top: 40px; padding: 7px 14px; border-radius: 6px 18px 18px 18px; font: 600 28px/1 "Inter", sans-serif; white-space: nowrap; }
+    .x-cursor { position: absolute; left: 0; top: 0; z-index: 50; opacity: 0; }
+    .x-cursor svg { display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.28)); }
+
+    #rv-ground { position: absolute; inset: 0; background: #1e1e1e; background-image: radial-gradient(#2b2b2b 1.5px, transparent 1.5px); background-size: 30px 30px; }
+    #rv-lock { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: 34px; transform: translate(-50%, -50%); }
+    #rv-lockin { display: flex; align-items: center; gap: 34px; }
+    #rv-mark { width: 150px; height: 150px; }
+    #rv-word { font: 900 132px/1 "Inter"; letter-spacing: -0.04em; color: #fff; white-space: nowrap; }
+    #rv-sub { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font: 600 52px/1.2 "Inter"; letter-spacing: -0.02em; color: #d6d6d6; }
+
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap >
+
+    <div id="rv-ground"></div>
+    <div id="rv-lock"><div id="rv-lockin"><div id="rv-mark"><svg viewBox="0 0 100 100" width="100%" height="100%"><rect class="mk-bg" width="100" height="100" rx="28" fill="#0a0a0a"/>
+<rect class="mk-t" x="22" y="22" width="25" height="25" rx="6" fill="#fff"/><rect class="mk-t" x="53" y="22" width="25" height="25" rx="6" fill="#2FB36F"/>
+<rect class="mk-t" x="22" y="53" width="25" height="25" rx="6" fill="#2FB36F"/><rect class="mk-t" x="53" y="53" width="25" height="25" rx="6" fill="#fff" fill-opacity=".35"/></svg></div><div id="rv-word">Lead Canvas</div></div></div>
+    <div id="rv-sub"><span class="w">A</span> <span class="w">lead</span> <span class="w">magnet</span> <span class="w">that</span> <span class="w">builds</span> <span class="w">itself,</span> <span class="w">live.</span></div>
+    <div class="x-ac" id="rv-a0"><svg width="48" height="53" viewBox="0 0 18 20"><path d="M1 1l15 8.2-6.6 1.3-3.7 7.3z" fill="#14ae5c" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><span style="background:#14ae5c;color:#fff">Librarian</span></div><div class="x-ac" id="rv-a1"><svg width="48" height="53" viewBox="0 0 18 20"><path d="M1 1l15 8.2-6.6 1.3-3.7 7.3z" fill="#9747ff" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><span style="background:#9747ff;color:#fff">Estratega</span></div><div class="x-ac" id="rv-a2"><svg width="48" height="53" viewBox="0 0 18 20"><path d="M1 1l15 8.2-6.6 1.3-3.7 7.3z" fill="#f24822" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><span style="background:#f24822;color:#fff">Copy</span></div><div class="x-ac" id="rv-a3"><svg width="48" height="53" viewBox="0 0 18 20"><path d="M1 1l15 8.2-6.6 1.3-3.7 7.3z" fill="#0d99ff" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><span style="background:#0d99ff;color:#fff">Maker</span></div><div class="x-ac" id="rv-a4"><svg width="48" height="53" viewBox="0 0 18 20"><path d="M1 1l15 8.2-6.6 1.3-3.7 7.3z" fill="#ffcd29" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><span style="background:#ffcd29;color:#111">Reviewer</span></div>
+
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="reveal"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const words = (sel, at, gap = 0.07) => $$(sel + ' .w').forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out' }, at + i * gap));
+      const press = (sel, at) => tl.to(sel, { scale: 0.86, duration: 0.08, ease: 'power2.out' }, at).to(sel, { scale: 1, duration: 0.14, ease: 'power2.out' }, at + 0.08);
+
+      tl.fromTo('#rv-mark', { scale: 0, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.7, ease: 'back.out(1.8)' }, 0.25);
+      tl.fromTo('#rv-word', { clipPath: 'inset(0 100% 0 0)', x: -20 }, { clipPath: 'inset(0 0% 0 0)', x: 0, duration: 0.6, ease: 'expo.out' }, 0.55);
+      tl.to('#rv-lockin', { y: -110, scale: 0.86, duration: 0.7, ease: 'power2.inOut' }, 1.45);
+      words('#rv-sub', 1.75, 0.08);
+      const P = [[330, 250], [1420, 220], [240, 760], [1520, 760], [880, 870]];
+      const F = [[-200, -150], [2100, -150], [-200, 1200], [2100, 1200], [960, 1300]];
+      P.forEach((p, i) => tl.fromTo('#rv-a' + i, { x: F[i][0], y: F[i][1], opacity: 1 }, { x: p[0], y: p[1], duration: 0.75, ease: 'expo.out' }, 2.55 + i * 0.13));
+      P.forEach((p, i) => tl.to('#rv-a' + i, { x: p[0] + [40, -30, 30, -40, 20][i], y: p[1] + [20, 30, -20, -20, -30][i], duration: 1.4, ease: 'power1.inOut' }, 3.4 + i * 0.05));
+      tl.to('#rv-lock, #rv-sub', { opacity: 0, scale: 0.96, duration: 0.3, ease: 'power3.in' }, 5.05);
+      P.forEach((p, i) => tl.to('#rv-a' + i, { opacity: 0, duration: 0.25, ease: 'power3.in' }, 5.1));
+
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>

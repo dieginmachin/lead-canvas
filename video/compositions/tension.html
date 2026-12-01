@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #0a0a0a; background: #f4f2ee; }
+    .w { display: inline-block; }
+    .x-ac { position: absolute; left: 0; top: 0; opacity: 0; }
+    .x-ac svg { display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+    .x-ac span { position: absolute; left: 34px; top: 40px; padding: 7px 14px; border-radius: 6px 18px 18px 18px; font: 600 28px/1 "Inter", sans-serif; white-space: nowrap; }
+    .x-cursor { position: absolute; left: 0; top: 0; z-index: 50; opacity: 0; }
+    .x-cursor svg { display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.28)); }
+
+    #tn-t { position: absolute; left: 260px; top: 150px; font: 900 96px/1 "Inter"; letter-spacing: -0.035em; }
+    #tn-list { position: absolute; left: 260px; top: 330px; width: 1400px; background: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(10,10,10,.1); overflow: hidden; }
+    .tn-head { height: 74px; display: flex; align-items: center; padding: 0 34px; font: 700 30px "Inter"; border-bottom: 1px solid #ecebe7; color: #0a0a0a; }
+    .tn-head span { margin-left: 14px; font-size: 28px; font-weight: 500; color: #6b6f76; }
+    .tn-row { height: 104px; display: grid; grid-template-columns: 220px 1fr 110px 190px; align-items: center; padding: 0 34px; border-bottom: 1px solid #f0efeb; font: 500 28px "Inter"; opacity: 0; }
+    .tn-row .to { color: #6b6f76; font-size: 28px; }
+    .tn-row b { font-weight: 700; }
+    .tn-row .d { color: #6b6f76; text-align: right; padding-right: 26px; }
+    .tn-row .nr { justify-self: end; padding: 10px 18px; border-radius: 99px; background: #efede8; color: #6b6f76; font: 600 28px "Inter"; }
+    #tn-flood { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #1e1e1e; clip-path: circle(0px at 1500px 800px);
+      background-image: radial-gradient(#2b2b2b 1.5px, transparent 1.5px); background-size: 30px 30px; }
+
+  </style>
+  <div id="root" data-composition-id="tension" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap >
+
+    <div class="x-blk" id="tn-t"><span class="w">Then</span> <span class="w">the</span> <span class="w">lead</span> <span class="w">goes</span> <span class="w">quiet.</span></div>
+    <div id="tn-list"><div class="tn-head">Sent<span>4 follow-ups</span></div><div class="tn-row" id="tn-r0"><span class="to">To: the lead</span><b>Re: Your email audit</b><span class="d">Mon</span><span class="nr">No reply</span></div><div class="tn-row" id="tn-r1"><span class="to">To: the lead</span><b>Quick follow-up</b><span class="d">Wed</span><span class="nr">No reply</span></div><div class="tn-row" id="tn-r2"><span class="to">To: the lead</span><b>Just checking in</b><span class="d">Fri</span><span class="nr">No reply</span></div><div class="tn-row" id="tn-r3"><span class="to">To: the lead</span><b>Should I close your file?</b><span class="d">Tue</span><span class="nr">No reply</span></div></div>
+    <div class="x-ac" id="tn-cur"><svg width="60" height="66" viewBox="0 0 18 20"><path d="M1 1l15 8.2-6.6 1.3-3.7 7.3z" fill="#2FB36F" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><span style="background:#2FB36F;color:#fff">Lead Canvas</span></div>
+    <div id="tn-flood"></div>
+
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="tension"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const words = (sel, at, gap = 0.07) => $$(sel + ' .w').forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out' }, at + i * gap));
+      const press = (sel, at) => tl.to(sel, { scale: 0.86, duration: 0.08, ease: 'power2.out' }, at).to(sel, { scale: 1, duration: 0.14, ease: 'power2.out' }, at + 0.08);
+
+      words('#tn-t', 0.25, 0.08);
+      tl.fromTo('#tn-list', { y: 40 }, { y: 0, duration: 0.5, ease: 'expo.out' }, 0.0);
+      [0, 1, 2, 3].forEach((i) => tl.fromTo('#tn-r' + i, { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'expo.out' }, 0.35 + i * 0.32));
+      [0, 1, 2, 3].forEach((i) => tl.fromTo('#tn-r' + i + ' .nr', { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, 0.6 + i * 0.32));
+      tl.fromTo('#tn-cur', { x: 2000, y: 1000, opacity: 1 }, { x: 1480, y: 780, duration: 0.75, ease: 'power3.inOut' }, 2.35);
+      press('#tn-cur svg', 3.12);
+      tl.to('#tn-r3', { backgroundColor: '#eaf5ff', duration: 0.1 }, 3.12);
+      tl.to('#tn-flood', { clipPath: 'circle(2300px at 1500px 800px)', duration: 0.6, ease: 'power3.in' }, 3.2);
+
+      window.__timelines["tension"] = tl;
+    })();
+  </script>
+</template>

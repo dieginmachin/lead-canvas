@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #0a0a0a; background: #f4f2ee; }
+    .w { display: inline-block; }
+    .x-ac { position: absolute; left: 0; top: 0; opacity: 0; }
+    .x-ac svg { display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+    .x-ac span { position: absolute; left: 34px; top: 40px; padding: 7px 14px; border-radius: 6px 18px 18px 18px; font: 600 28px/1 "Inter", sans-serif; white-space: nowrap; }
+    .x-cursor { position: absolute; left: 0; top: 0; z-index: 50; opacity: 0; }
+    .x-cursor svg { display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.28)); }
+
+    .hw-t { position: absolute; left: 110px; top: 110px; font: 900 88px/1 "Inter"; letter-spacing: -0.035em; white-space: nowrap; }
+    #hw-term { position: absolute; left: 110px; top: 260px; width: 900px; height: 620px; border-radius: 18px; background: #141413; color: #e8e6e1;
+      box-shadow: 0 30px 70px rgba(10,10,10,.22); overflow: hidden; font: 400 28px/1.55 "JetBrains Mono"; }
+    #hw-term .top { height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #1d1d1b; color: #a19f99; font: 500 28px "Inter"; }
+    #hw-term .top i { width: 14px; height: 14px; border-radius: 50%; background: #3a3936; display: inline-block; }
+    #hw-term .top span { margin-left: 16px; }
+    #hw-term .bd { padding: 30px 34px; }
+    .hw-claude { color: #d97757; font-weight: 500; margin-bottom: 22px; }
+    .hw-prompt { display: flex; align-items: center; border: 2px solid #3a3936; border-radius: 12px; padding: 14px 20px; margin-bottom: 26px; white-space: nowrap; }
+    .hw-prompt .gt { color: #8b8984; margin-right: 16px; }
+    .hw-prompt .ch { display: inline-block; opacity: 0; }
+    #hw-caret { display: inline-block; width: 14px; height: 30px; background: #e8e6e1; margin-left: 2px; }
+    .tl { opacity: 0; white-space: nowrap; }
+    .tl b.dot { color: #3fb06f; } .tl b { font-weight: 700; } .tl i { color: #9a9892; font-style: normal; margin: 0 10px 0 22px; }
+    .tl em { color: #3fb06f; font-style: normal; } .tl b.ok { color: #3fb06f; } .tl u { color: #6cb8ff; text-decoration: none; }
+    #hw-batch { position: absolute; left: 1070px; top: 260px; width: 740px; background: #fff; border-radius: 18px; box-shadow: 0 24px 60px rgba(10,10,10,.12); overflow: hidden; opacity: 0; }
+    #hw-batch .hd { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; border-bottom: 1px solid #ecebe7; font: 700 30px "Inter"; }
+    #hw-batch .hd span { font: 500 28px "JetBrains Mono"; color: #6b6f76; }
+    .br { height: 68px; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 26px; border-bottom: 1px solid #f2f1ed; font: 500 28px "Inter"; position: relative; }
+    .br .st { font: 500 28px "JetBrains Mono"; color: #6b6f76; }
+    .br .lk { position: absolute; right: 18px; top: 11px; padding: 6px 14px; border-radius: 9px; background: #e8f4ff; color: #0a5fa8; font: 600 28px "JetBrains Mono"; opacity: 0; }
+    .br .lk em { font-style: normal; color: #1f8a4c; }
+    #hw-count { position: absolute; left: 1070px; top: 915px; font: 800 34px "Inter"; letter-spacing: -0.02em; opacity: 0; }
+    #hw-count span { color: #0d99ff; }
+    #hw-zoom { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #1e1e1e; clip-path: inset(0 0 100% 0 round 0); }
+
+  </style>
+  <div id="root" data-composition-id="how" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap >
+
+    <div class="hw-t" id="hw-t1"><span class="w">One</span> <span class="w">skill.</span></div>
+    <div class="hw-t" id="hw-t2" style="left:1070px"><span class="w">Or</span> <span class="w">a</span> <span class="w">whole</span> <span class="w">batch.</span></div>
+    <div id="hw-term"><div class="top"><i></i><i></i><i></i><span>claude — ~/lead-canvas</span></div>
+      <div class="bd"><div class="hw-claude">✻ Claude Code</div>
+        <div class="hw-prompt"><span class="gt">&gt;</span><span class="ch">m</span><span class="ch">a</span><span class="ch">k</span><span class="ch">e</span><span class="ch">&nbsp;</span><span class="ch">t</span><span class="ch">h</span><span class="ch">e</span><span class="ch">&nbsp;</span><span class="ch">l</span><span class="ch">e</span><span class="ch">a</span><span class="ch">d</span><span class="ch">&nbsp;</span><span class="ch">c</span><span class="ch">a</span><span class="ch">n</span><span class="ch">v</span><span class="ch">a</span><span class="ch">s</span><span class="ch">&nbsp;</span><span class="ch">f</span><span class="ch">o</span><span class="ch">r</span><span class="ch">&nbsp;</span><span class="ch">a</span><span class="ch">c</span><span class="ch">m</span><span class="ch">e</span><span class="ch">.</span><span class="ch">c</span><span class="ch">o</span><span class="ch">m</span><span id="hw-caret"></span></div><div class="tl" id="hw-l0"><b class="dot">⏺</b> <b>Skill</b>(lead-canvas)</div><div class="tl" id="hw-l1"><i>⎿</i> Read acme.com: products, prices, colors</div><div class="tl" id="hw-l2"><i>⎿</i> Subscribed · welcome email saved</div><div class="tl" id="hw-l3"><i>⎿</i> Wrote leads/acme/lead.json</div><div class="tl" id="hw-l4"><i>⎿</i> node scripts/build.mjs acme <em>✓</em></div><div class="tl" id="hw-l5"><b class="ok">✓</b> Live: <u>dieginmachin.github.io/lead-canvas/acme/</u></div></div></div>
+    <div id="hw-batch"><div class="hd">leads.csv<span>8 leads</span></div><div class="br" id="hw-b0"><span class="dm">acme.com</span><span class="st" id="hw-s0">queued</span><span class="lk" id="hw-k0">/acme/ <em>✓</em></span></div><div class="br" id="hw-b1"><span class="dm">northfield.co</span><span class="st" id="hw-s1">queued</span><span class="lk" id="hw-k1">/northfield/ <em>✓</em></span></div><div class="br" id="hw-b2"><span class="dm">solsticeskin.com</span><span class="st" id="hw-s2">queued</span><span class="lk" id="hw-k2">/solsticeskin/ <em>✓</em></span></div><div class="br" id="hw-b3"><span class="dm">barrelandbloom.com</span><span class="st" id="hw-s3">queued</span><span class="lk" id="hw-k3">/barrelandbloom/ <em>✓</em></span></div><div class="br" id="hw-b4"><span class="dm">kitepaper.co</span><span class="st" id="hw-s4">queued</span><span class="lk" id="hw-k4">/kitepaper/ <em>✓</em></span></div><div class="br" id="hw-b5"><span class="dm">oakandember.com</span><span class="st" id="hw-s5">queued</span><span class="lk" id="hw-k5">/oakandember/ <em>✓</em></span></div><div class="br" id="hw-b6"><span class="dm">lumenbrew.co</span><span class="st" id="hw-s6">queued</span><span class="lk" id="hw-k6">/lumenbrew/ <em>✓</em></span></div><div class="br" id="hw-b7"><span class="dm">saltwood.mx</span><span class="st" id="hw-s7">queued</span><span class="lk" id="hw-k7">/saltwood/ <em>✓</em></span></div></div>
+    <div id="hw-count"><span>8 canvases.</span> 8 links.</div>
+    <div class="x-cursor" id="hw-cur"><svg width="64" height="88" viewBox="0 0 22 31"><path d="M1.5 1.5v24.6l6-6 4.2 9.6 4.4-1.9-4.1-9.4h8.6z" fill="#0a0a0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    <div id="hw-zoom"></div>
+
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="how"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const words = (sel, at, gap = 0.07) => $$(sel + ' .w').forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out' }, at + i * gap));
+      const press = (sel, at) => tl.to(sel, { scale: 0.86, duration: 0.08, ease: 'power2.out' }, at).to(sel, { scale: 1, duration: 0.14, ease: 'power2.out' }, at + 0.08);
+
+      tl.fromTo('#hw-term', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: 'expo.out' }, 0.0);
+      words('#hw-t1', 0.35, 0.09);
+      const chs = $$('.hw-prompt .ch');
+      chs.forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.01 }, 0.55 + i * 0.033));
+      tl.fromTo('#hw-caret', { x: 0 }, { x: 0, duration: 0.01 }, 0);
+      tl.to('#hw-caret', { opacity: 0, duration: 0.05 }, 1.75);
+      [0, 1, 2, 3, 4, 5].forEach((i) => tl.fromTo('#hw-l' + i, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 1.85 + i * 0.23 + (i === 5 ? 0.15 : 0)));
+      tl.fromTo('#hw-batch', { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'expo.out' }, 2.75);
+      words('#hw-t2', 2.85, 0.08);
+      for (let i = 0; i < 8; i++) {
+        tl.set('#hw-s' + i, { textContent: 'building…', color: '#0d99ff' }, 3.05 + i * 0.16);
+        tl.to('#hw-s' + i, { opacity: 0, duration: 0.15 }, 3.4 + i * 0.16);
+        tl.fromTo('#hw-k' + i, { opacity: 0, scale: 0.7, x: 20 }, { opacity: 1, scale: 1, x: 0, duration: 0.35, ease: 'back.out(2)' }, 3.4 + i * 0.16);
+      }
+      tl.fromTo('#hw-count', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 4.85);
+      tl.fromTo('#hw-cur', { x: 2000, y: 900, opacity: 1 }, { x: 1700, y: 375, duration: 0.85, ease: 'power3.inOut' }, 6.2);
+      press('#hw-cur svg', 7.08);
+      tl.to('#hw-k0', { backgroundColor: '#0d99ff', color: '#ffffff', duration: 0.1 }, 7.08);
+      tl.to('#hw-zoom', { clipPath: 'inset(0 0 0% 0 round 0)', duration: 0.6, ease: 'power3.in' }, 7.25);
+
+      window.__timelines["how"] = tl;
+    })();
+  </script>
+</template>

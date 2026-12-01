@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #0a0a0a; background: #f4f2ee; }
+    .w { display: inline-block; }
+    .x-ac { position: absolute; left: 0; top: 0; opacity: 0; }
+    .x-ac svg { display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+    .x-ac span { position: absolute; left: 34px; top: 40px; padding: 7px 14px; border-radius: 6px 18px 18px 18px; font: 600 28px/1 "Inter", sans-serif; white-space: nowrap; }
+    .x-cursor { position: absolute; left: 0; top: 0; z-index: 50; opacity: 0; }
+    .x-cursor svg { display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.28)); }
+
+    #hk-stage { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    #hk-pdf { position: absolute; left: 190px; top: 150px; width: 560px; height: 600px; background: #fff; border-radius: 18px;
+      box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 24px 60px rgba(10,10,10,.12); overflow: hidden; }
+    #hk-pdf .bar { height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 24px; border-bottom: 1px solid #ecebe7; font: 600 28px "Inter"; }
+    #hk-pdf .ico { width: 34px; height: 40px; border-radius: 5px; background: #e2161e; color: #fff; font: 700 11px/40px "Inter"; text-align: center; }
+    #hk-pdf .doc { padding: 34px 40px; }
+    #hk-pdf .doc h4 { font: 800 34px/1.1 "Inter"; letter-spacing: -0.02em; margin: 0 0 8px; }
+    #hk-pdf .doc small { font: 500 28px "Inter"; color: #6b6f76; }
+    #hk-pdf .lines { margin-top: 28px; display: grid; gap: 13px; }
+    #hk-pdf .lines i { display: block; height: 13px; border-radius: 7px; background: #e9e7e2; }
+    #hk-pdf .foot { position: absolute; left: 40px; bottom: 24px; font: 500 28px "JetBrains Mono"; color: #9a9a9a; }
+    #hk-seen { position: absolute; left: 520px; top: 108px; display: flex; align-items: center; gap: 12px; background: #0a0a0a; color: #fff;
+      padding: 14px 22px; border-radius: 99px; font: 600 26px "Inter"; box-shadow: 0 14px 34px rgba(0,0,0,.22); opacity: 0; }
+    #hk-num { position: relative; display: inline-block; width: 24px; height: 32px; overflow: hidden; }
+    #hk-num b { position: absolute; left: 0; top: 0; width: 24px; text-align: center; line-height: 32px; }
+    #hk-vid { position: absolute; left: 930px; top: 210px; width: 800px; height: 450px; border-radius: 18px; background: #16161a; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(10,10,10,.18); opacity: 0; }
+    #hk-vid .slide { position: absolute; inset: 0 0 74px; display: grid; place-content: center; text-align: center; color: #fff; }
+    #hk-vid .slide b { font: 800 46px/1.1 "Inter"; letter-spacing: -0.02em; }
+    #hk-vid .slide span { font: 500 28px "Inter"; color: #a8a8b0; margin-top: 10px; }
+    #hk-vid .face { position: absolute; left: 26px; bottom: 98px; width: 108px; height: 108px; border-radius: 50%; background: #c9b9a6; border: 4px solid #fff; overflow: hidden; }
+    #hk-vid .face::after { content: ""; position: absolute; left: 30px; top: 22px; width: 48px; height: 48px; border-radius: 50%; background: #8d7663; box-shadow: 0 64px 0 18px #8d7663; }
+    #hk-vid .ctl { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; display: flex; align-items: center; gap: 22px; padding: 0 26px; background: #0d0d10; }
+    #hk-vid .play { width: 0; height: 0; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+    #hk-vid .track { flex: 1; height: 8px; border-radius: 4px; background: #3a3a42; position: relative; }
+    #hk-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 4px; background: #fff; transform-origin: 0 50%; }
+    #hk-head { position: absolute; top: -6px; left: 0; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #fff; }
+    #hk-time { font: 500 28px "JetBrains Mono"; color: #d8d8de; min-width: 190px; }
+    #hk-left { position: absolute; top: 150px; left: 1450px; padding: 12px 20px; border-radius: 12px; background: #e2161e; color: #fff; font: 700 30px "Inter"; opacity: 0;
+      box-shadow: 0 12px 30px rgba(226,22,30,.25); }
+    .hk-t { position: absolute; font: 900 84px/1 "Inter"; letter-spacing: -0.035em; }
+    #hk-t1 { left: 190px; top: 800px; }
+    #hk-t2 { left: 930px; top: 720px; }
+    #hk-t2 .mut, #hk-t1 .mut { color: #b2aea6; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap >
+
+    <div id="hk-stage">
+      <div id="hk-pdf"><div class="bar"><span class="ico" data-layout-ignore>PDF</span>Email audit.pdf</div>
+        <div class="doc"><h4>Your email program,<br>audited</h4><small>14 pages · sent Monday</small><div class="lines"><i style="width:92%"></i><i style="width:78%"></i><i style="width:86%"></i><i style="width:64%"></i><i style="width:0%"></i><i style="width:88%"></i><i style="width:72%"></i><i style="width:90%"></i><i style="width:55%"></i><i style="width:0%"></i><i style="width:84%"></i><i style="width:70%"></i><i style="width:46%"></i></div></div>
+        <div class="foot">page 1 of 14</div></div>
+      <div id="hk-seen"><svg width="30" height="20" viewBox="0 0 30 20"><path d="M1 10C5 3 10 1 15 1s10 2 14 9c-4 7-9 9-14 9S5 17 1 10z" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="15" cy="10" r="4.5" fill="#fff"/></svg>Opened ·<span id="hk-num"><b id="hk-n0">0</b><b id="hk-n1">1</b></span>time</div>
+      <div id="hk-vid"><div class="slide"><b>Your email strategy</b><span>a walkthrough, recorded for you</span></div><div class="face"></div>
+        <div class="ctl"><span class="play"></span><div class="track"><i id="hk-fill"></i><i id="hk-head"></i></div><span id="hk-time"><span id="hk-tc">0:00</span> / 6:12</span></div></div>
+      <div id="hk-left">Left at 0:40</div>
+      <div class="hk-t" id="hk-t1"><span class="w">Opened</span> <span class="w">once.</span></div>
+      <div class="hk-t" id="hk-t2"><span class="w">Watched</span> <span class="w">40</span> <span class="w">seconds.</span></div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="hook"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const words = (sel, at, gap = 0.07) => $$(sel + ' .w').forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out' }, at + i * gap));
+      const press = (sel, at) => tl.to(sel, { scale: 0.86, duration: 0.08, ease: 'power2.out' }, at).to(sel, { scale: 1, duration: 0.14, ease: 'power2.out' }, at + 0.08);
+
+      gsap.set('#hk-fill', { scaleX: 0 });
+      tl.fromTo('#hk-stage', { scale: 1 }, { scale: 1.035, duration: 6.1, ease: 'none' }, 0);
+      tl.fromTo('#hk-seen', { y: 20, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }, 1.0);
+      gsap.set('#hk-n1', { opacity: 0 });
+      tl.to('#hk-n0', { opacity: 0, y: -16, duration: 0.18, ease: 'power2.in' }, 1.55);
+      tl.fromTo('#hk-n1', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: 'expo.out' }, 1.62);
+      words('#hk-t1', 1.45);
+      tl.fromTo('#hk-vid', { x: 90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: 'expo.out' }, 2.35);
+      tl.to('#hk-fill', { scaleX: 40 / 372, duration: 1.5, ease: 'none' }, 2.85);
+      tl.fromTo('#hk-head', { x: 0 }, { x: 738 * 40 / 372, duration: 1.5, ease: 'none' }, 2.85);
+      ['0:08', '0:16', '0:24', '0:32', '0:40'].forEach((t, i) => tl.set('#hk-tc', { textContent: t }, 3.15 + i * 0.3));
+      tl.fromTo('#hk-left', { y: 18, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' }, 4.4);
+      tl.to('#hk-vid .slide, #hk-vid .face', { opacity: 0.35, duration: 0.4, ease: 'power2.out' }, 4.4);
+      words('#hk-t2', 3.3);
+      tl.to('#hk-stage', { y: 60, opacity: 0, duration: 0.3, ease: 'power3.in' }, 6.25);
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>
