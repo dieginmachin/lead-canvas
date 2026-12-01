@@ -1,0 +1,27 @@
+---
+name: lead-canvas
+description: Builds a live, Figma-style "email strategy in progress" page for a sales lead (agents designing in multiplayer, activity log, real welcome-email audit, flows, 30-campaign calendar, on-brand designs, Klaviyo flow and campaign, 90-day plan) and publishes it at a public link to send with the reply. Use when Diego says "lead canvas", "haz el canvas para <lead>", "lead magnet en vivo", "estrategia en vivo para <marca>", "replica lo de Mel Bros", or shares a lead's website and wants something to send so they book a call.
+---
+
+# Lead Canvas
+
+The repo path is in `repo-path.txt` next to this file. Work there. Read `README.md` and `SCHEMA.md` first; `leads/mel-bros/lead.json` is the finished example to match in depth and tone.
+
+Goal: the lead sees real work on their own brand, enough to trust it, not enough to do it without us. The page ends in booking a call.
+
+## Steps
+
+1. **Start the lead.** `node scripts/new-lead.mjs <slug> "<Brand>" <domain>`. This copies the example; every value must be replaced.
+2. **Read the brand.** Open the site in the built-in browser. Collect: product names, prices, product image URLs, logo (white version for a dark header), brand colors (computed styles of buttons and headings), the popup offer, anything "coming soon", guarantees. Download images with `curl` into `leads/<slug>/img/` and shrink them: `sips -s format jpeg -s formatOptions 72 -Z 360 in.png --out name.jpg`.
+3. **Subscribe and read the welcome email.** Ask Diego which email address to use, then sign up through the site's popup. Find the email with the Gmail connector. Save its HTML as `leads/<slug>/welcome-email.html` after removing: the tracking pixel, tracked links (point them to `#`), tracked font links (use Google Fonts directly) and the real coupon code. Then `node scripts/email-to-png.mjs <slug> <height>` and look at the PNG; pick a height that ends right after the footer. Convert to jpg as `img/welcome.jpg`. If no email arrives, remove the `audit` block and say so.
+4. **Read the conversation.** If there is an email thread with the lead, read what Diego already promised and make the flows match it.
+5. **Fill `lead.json`.** Follow `SCHEMA.md`. 4 findings, 4 audit issues with marker positions, 3 detailed flows with full step detail (subject, preview, goal, content) and 3 locked ones, 9 visible campaigns, 3 designs, the Klaviyo flow and campaign, the 90-day plan. Spanish unless the lead writes in another language. No invented numbers. Delete the `_todo` line.
+6. **Build and look.** `node scripts/build.mjs <slug>` then `node scripts/shots.mjs <slug>`. Open every PNG in `docs/<slug>/shots/` and fix overlaps or text that runs out of its box. Serve `docs/` locally and watch the live run once in the browser.
+7. **Publish.** Commit and push to `main` (Diego asked for this repo to be public; confirm before the first push of each new lead). GitHub Pages serves it at `https://dieginmachin.github.io/lead-canvas/<slug>/` within a minute or two. Open the URL to confirm.
+8. **Draft the reply** (never send): short, in Diego's voice, the link, 3 bullets of what they will see, the booking link, and attach `shots/overview.png` and `shots/audit.png`.
+
+## Rules
+
+- Everything in this repo is public, including each lead's `lead.json`. Never put private data in it: no personal emails other than the brand's public sender, no phone numbers, no real coupon codes, no tracking links.
+- Klaviyo frames are labeled "maqueta" (mockup). Do not add Klaviyo's logo.
+- The landing page `docs/index.html` never lists leads.

@@ -1,0 +1,12 @@
+{
+  "name": "lead-canvas",
+  "private": true,
+  "type": "module",
+  "description": "Live, Figma-style email strategy pages for sales leads.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "shots": "node scripts/shots.mjs",
+    "new": "node scripts/new-lead.mjs",
+    "install-skill": "node scripts/install-skill.mjs"
+  }
+}

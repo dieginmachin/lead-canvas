@@ -1,0 +1,65 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="{{DESCRIPTION}}">
+{{OG}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>{{CSS}}</style>
+
+<header class="tb">
+  <div class="logo" aria-hidden="true">
+    <svg width="14" height="21" viewBox="0 0 38 57"><path fill="#f24e1e" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#ff7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 0 1-19 0"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5"/></svg>
+  </div>
+  <div class="tools" aria-hidden="true">
+    <span class="on"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1l9.5 6.2-4.3.7 2.3 4.6-1.7.8-2.3-4.6L1 11.6z" fill="currentColor"/></svg></span>
+    <span><svg width="13" height="13" viewBox="0 0 13 13"><path d="M3.5 0v13M9.5 0v13M0 3.5h13M0 9.5h13" stroke="currentColor" stroke-width="1.2"/></svg></span>
+    <span><svg width="12" height="12"><rect x=".6" y=".6" width="10.8" height="10.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+    <span><b style="font:600 13px var(--f-ui)">T</b></span>
+    <span><svg width="13" height="13" viewBox="0 0 13 13"><path d="M2 1h9a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H6l-3 3V9H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+  </div>
+  <div class="crumb"><span class="path">Email Studio / </span><b id="fileName"></b><span class="live"><i></i><span id="liveTxt">En vivo</span></span></div>
+  <div class="avs" id="avs" aria-label="Agentes en el archivo"></div>
+  <button class="btn-ghost" id="replay" type="button">↻ Repetir</button>
+  <a class="btn-share cta-link" target="_blank" rel="noopener"></a>
+</header>
+
+<div class="shell">
+  <aside class="panel left" aria-label="Frames y capas">
+    <div class="ph">Frames <small>clic para ir</small></div>
+    <div id="frames"></div>
+    <div class="sep"></div>
+    <div class="ph">Capas <small id="lcount">0</small></div>
+    <div id="layers"></div>
+  </aside>
+
+  <main class="cv" id="cv" aria-label="Lienzo. Arrastra para moverte, rueda o pellizca para hacer zoom. Pasa el cursor sobre un email para ver el detalle.">
+    <div class="hud tl"><div class="pill" id="follow"><span class="dot" id="fdot"></span><span id="ftxt">Siguiendo a los agentes</span><button type="button" id="fbtn">Explorar libre</button></div></div>
+    <div class="hud tr"><div class="zbtns"><button type="button" id="zout" aria-label="Alejar">−</button><span id="zoom">100%</span><button type="button" id="zin" aria-label="Acercar">+</button><button type="button" id="zfit">Ver todo</button></div></div>
+    <div class="world" id="world"></div>
+    <div class="tip" id="tip" role="tooltip"></div>
+    <div class="fcta">
+      <p><b>Esto es una muestra.</b> <span id="ctaLine"></span></p>
+      <a class="btn-share cta-link" target="_blank" rel="noopener">Agendar llamada</a>
+    </div>
+    <div class="hint">Arrastra para moverte · ⌘/Ctrl + rueda para zoom · pasa el cursor sobre un email</div>
+  </main>
+
+  <aside class="panel right" aria-label="Actividad">
+    <div class="tabs"><span class="on">Actividad</span><span>Comentarios</span><span>Diseño</span></div>
+    <div class="status">
+      <div class="row"><span id="stTxt">Construyendo la estrategia…</span><b id="stPct">0%</b></div>
+      <div class="bar"><i id="stBar"></i></div>
+      <div class="row"><span>Agentes en el archivo</span><b id="stAg">0</b></div>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="cta-side">
+      <p id="sideNote"></p>
+      <a class="btn-share cta-link" target="_blank" rel="noopener">Verlo completo en 30 min</a>
+    </div>
+  </aside>
+</div>
+
+<script>window.LEAD={{DATA}};</script>
+<script>{{JS}}</script>

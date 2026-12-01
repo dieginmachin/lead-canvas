@@ -1,0 +1,166 @@
+{
+  "slug": "mel-bros",
+  "lang": "es",
+  "title": "Mel Bros · Estrategia de email",
+  "description": "Estrategia de email en vivo para Mel Bros Co.: bienvenida auditada, 6 flujos, 30 campañas, diseños y plan de 90 días.",
+  "brand": {
+    "name": "Mel Bros Co.",
+    "domain": "melbrosco.com",
+    "logo": "img/logo-white.png",
+    "colors": { "ink": "#0a0a0a", "accent": "#e2161e", "gold": "#c9a45c", "bone": "#f4f2ee" },
+    "font": "Figtree"
+  },
+  "contact": { "name": "Roman", "initials": "RM" },
+  "cta": { "url": "https://calendar.notion.com/meet/diegogarza/intro-call", "label": "Agendar 30 min" },
+
+  "products": {
+    "original": { "name": "Pomada Original", "price": "$320", "img": "img/original.jpg" },
+    "mate": { "name": "Pomada Mate", "price": "$320", "img": "img/mate.jpg" },
+    "gel": { "name": "Gel Pomada", "price": "$380", "img": "img/gel.jpg" },
+    "royal": { "name": "Pomada Royal Barber", "price": "$520", "img": "img/royal.jpg" },
+    "balsamo5": { "name": "Bálsamo 5%", "price": "$600", "img": "img/balsamo5.jpg" },
+    "aceite": { "name": "Aceite para barba", "price": "$545", "img": "img/aceite.jpg" },
+    "cera": { "name": "Cera para barba", "price": "$415", "img": "img/cera.jpg" },
+    "negra": { "name": "Pomada Negra", "price": "$450", "img": "img/negra.jpg" },
+    "ron": { "name": "Ron de Bahía", "price": "$560", "img": "img/ron.jpg" },
+    "hero20": { "name": "Bálsamo Minoxidil 20%", "price": "$1,699", "img": "img/hero.jpg" }
+  },
+
+  "diagnosis": {
+    "source": "leyó melbrosco.com: 10 productos en 7 categorías",
+    "eyebrow": "Lo que vimos en melbrosco.com",
+    "headlineHtml": "Ya juntas correos con tu 15%. <u>Lo que pasa después</u> decide la recompra.",
+    "findings": [
+      { "t": "Popup de 15% activo", "s": "Capta bien. Después llega un solo correo y ahí termina.", "log": "encontró el popup de 15% con casilla de consentimiento" },
+      { "t": "El minoxidil es una rutina de semanas", "s": "Constancia de 6 semanas = recompra predecible.", "log": "marcó el minoxidil como rutina de 6 semanas" },
+      { "t": "Minoxidil 20% en “Próximamente”", "s": "Demanda lista para juntar antes de abrir la venta.", "log": "encontró el Minoxidil 20% en “Próximamente”" },
+      { "t": "Garantía de 6 semanas", "s": "Un argumento fuerte que hoy no aparece en ningún email.", "log": "anotó la garantía de 6 semanas" }
+    ],
+    "idea": { "title": "Acompañar la rutina, no solo vender el producto.", "body": "Cada email llega el día exacto del tratamiento: día 1, 14, 21, 35 y 42." }
+  },
+
+  "audit": {
+    "headline": "Te suscribimos el 1 de diciembre. Llegó 1 correo.",
+    "meta": "POPUP 15% · 09:08",
+    "from": "Mel Bros Co.",
+    "subject": "Tu cupón de 15% en Mel Bros Co.",
+    "received": 1,
+    "image": "img/welcome.jpg",
+    "issues": [
+      { "t": "No se parece a tu sitio", "s": "Amarillo, Bebas y mono. Tu tienda es negro, dorado y rojo.", "x": 90, "y": 32 },
+      { "t": "Cupón sin qué comprar", "s": "Ni un producto, ni un precio. ¿En qué uso mi 15%?", "x": 66, "y": 56 },
+      { "t": "Vence el 31 y nadie avisa", "s": "La urgencia ya existe, pero ningún correo la recuerda.", "x": 88, "y": 45 },
+      { "t": "Termina aquí", "s": "Sin segundo correo para quien no compró. Sin historia ni reseñas.", "x": 90, "y": 90 }
+    ],
+    "proposal": {
+      "count": 4,
+      "e1": { "type": "grid", "eyebrow": "E1 · Bienvenido al club", "title": "Tu 15% ya está aquí", "code": "MEL", "cta": "Usar mi 15%", "products": ["original", "balsamo5", "aceite"] },
+      "minis": [
+        { "tag": "E2 · Día 2", "title": "Elige tu ritual", "kind": "products", "products": ["aceite", "original", "ron"], "note": "Barba · Cabello · Piel" },
+        { "tag": "E3 · Día 4", "title": "Lo que dicen", "kind": "reviews", "cta": "Ver reseñas" },
+        { "tag": "E4 · 3 días antes", "title": "Tu 15% vence", "kind": "countdown", "cta": "Usarlo hoy" }
+      ]
+    }
+  },
+
+  "flows": [
+    {
+      "name": "Bienvenida", "goal": "Convierte el 15% en primera compra",
+      "trigger": { "label": "Se suscribe en el popup", "kv": "Added to List", "kvFilter": "Popup 15%" },
+      "steps": [
+        { "type": "email", "when": "E1 · al instante", "subject": "Tu 15% ya está aquí", "preview": "Úsalo en tu primera pomada, bálsamo o kit.", "goal": "Entregar el cupón con algo que comprar", "content": ["Cupón grande y fácil de copiar", "3 productos más vendidos con precio", "Botón que aplica el 15% solo"] },
+        { "type": "delay", "label": "2 días", "kv": "Wait 2 days" },
+        { "type": "email", "when": "E2 · día 2", "subject": "¿Barba, cabello o piel? Elige tu ritual", "preview": "Te decimos qué usar según lo que buscas.", "goal": "Llevarlo al producto correcto", "content": ["3 rituales con su producto", "Cómo se usa cada uno en 1 línea", "Recordatorio del 15%"] },
+        { "type": "split", "q": "¿Ya compró?", "yes": "Sí → pasa a Rutina", "kv": "Placed Order zero times since starting this flow", "why": "Quien ya compró deja de recibir el cupón y entra a su flujo de producto." },
+        { "type": "delay", "label": "2 días", "kv": "Wait 2 days" },
+        { "type": "email", "when": "E3 · día 4", "subject": "Lo que dicen de Mel Bros", "preview": "Reseñas de clientes en todo México.", "goal": "Confianza antes de comprar", "content": ["3 reseñas reales del sitio", "Fórmula propia, hecho en México", "Garantía de 6 semanas"] },
+        { "type": "delay", "label": "3 días antes del 31", "kv": "Wait until Dec 28" },
+        { "type": "email", "when": "E4 · cupón", "subject": "Tu 15% vence en 3 días", "preview": "Después del 31 de diciembre ya no aplica.", "goal": "Usar la urgencia que ya existe", "content": ["Cuenta regresiva", "El código otra vez", "Los 3 productos de E1"] }
+      ]
+    },
+    {
+      "name": "Rutina minoxidil", "goal": "Constancia, reseña y segunda compra",
+      "trigger": { "label": "Compra un bálsamo", "kv": "Placed Order", "kvFilter": "Product name contains “Bálsamo”" },
+      "steps": [
+        { "type": "delay", "label": "1 día", "kv": "Wait 1 day" },
+        { "type": "email", "when": "Día 1", "subject": "Cómo aplicarlo bien", "preview": "2 minutos, 2 veces al día. Así se hace.", "goal": "Que lo use bien desde el primer día", "content": ["Paso a paso con fotos", "Cuánto producto usar", "Errores comunes"] },
+        { "type": "delay", "label": "13 días", "kv": "Wait 13 days" },
+        { "type": "email", "when": "Día 14", "subject": "Es normal no ver cambios aún", "preview": "Lo que pasa entre la semana 2 y la 6.", "goal": "Evitar que abandone el tratamiento", "content": ["Qué esperar semana a semana", "Por qué la constancia importa", "WhatsApp para dudas"] },
+        { "type": "delay", "label": "7 días", "kv": "Wait 7 days" },
+        { "type": "email", "when": "Día 21", "subject": "¿Cómo vas? Cuéntanos", "preview": "Tu reseña ayuda a otros a empezar.", "goal": "Reseña y compromiso", "content": ["Reseña en 1 clic", "Foto de progreso opcional", "Tip de la semana 3"] },
+        { "type": "delay", "label": "14 días", "kv": "Wait 14 days" },
+        { "type": "split", "q": "¿Ya recompró?", "yes": "Sí → sale", "kv": "Placed Order zero times since starting this flow", "why": "Quien ya repuso su bálsamo no recibe el recordatorio." },
+        { "type": "email", "when": "Día 35", "subject": "Te quedan unos 7 días de bálsamo", "preview": "Pídelo hoy y no cortes la racha.", "goal": "Segunda compra antes de que se acabe", "content": ["Barra de progreso del tratamiento", "Botón directo al bálsamo · $600", "Kit de 2 con ahorro"], "design": 2 },
+        { "type": "delay", "label": "7 días", "kv": "Wait 7 days" },
+        { "type": "email", "when": "Día 42", "subject": "Tu garantía de 6 semanas", "preview": "Si no ves resultados, te respondemos.", "goal": "Confianza para seguir", "content": ["Cómo funciona la garantía", "Resultados típicos a 6 semanas", "Siguiente paso: el 20%"] }
+      ]
+    },
+    {
+      "name": "Lista de espera 20%", "goal": "Ventas desde el día del lanzamiento",
+      "trigger": { "label": "Se anota en la lista", "kv": "Added to List", "kvFilter": "Lista Minoxidil 20%" },
+      "steps": [
+        { "type": "email", "when": "Al instante", "subject": "Estás dentro", "preview": "Serás de los primeros en tener el 20%.", "goal": "Confirmar y crear expectativa", "content": ["Qué es el Minoxidil 20%", "Cuándo llega", "Qué ganas por estar en la lista"] },
+        { "type": "delay", "label": "3 días", "kv": "Wait 3 days" },
+        { "type": "email", "when": "Día 3", "subject": "Por qué 20% y para quién", "preview": "La diferencia con el 5% y cuándo conviene.", "goal": "Educar y filtrar al cliente ideal", "content": ["5% vs 20%, sin tecnicismos", "Para quién es y para quién no", "Cómo se aplica el bálsamo"] },
+        { "type": "delay", "label": "Lanzamiento", "kv": "Wait until launch date" },
+        { "type": "email", "when": "Día L", "subject": "Abre la venta para ti primero", "preview": "Acceso antes que todos por 48 horas.", "goal": "Ventas el primer día", "content": ["Acceso anticipado de 48 h", "Precio y envío", "Botón directo al 20%"], "design": 1 },
+        { "type": "exit", "label": "Al comprar → Rutina" }
+      ]
+    },
+    { "name": "Carrito abandonado", "goal": "Recupera la venta", "locked": true, "trigger": { "label": "Inicia checkout" }, "slots": ["1 h", "24 h", "48 h"] },
+    { "name": "Recompra pomadas", "goal": "Reponer antes de que se acabe", "locked": true, "trigger": { "label": "Compró pomada" }, "slots": ["E1", "E2"] },
+    { "name": "Recuperación", "goal": "Tratamiento a medias o 90 días sin compra", "locked": true, "trigger": { "label": "Dejó el tratamiento" }, "slots": ["E1", "E2", "E3"] }
+  ],
+
+  "calendar": {
+    "range": "DIC → FEB",
+    "total": 30,
+    "items": [
+      { "date": "3 dic", "title": "Kits para regalar", "type": "s", "angle": "Regalo listo para él, con envío a todo México." },
+      { "date": "6 dic", "title": "Guía: qué regalarle", "type": "e", "angle": "Según su barba, su cabello o su piel." },
+      { "date": "10 dic", "title": "Pomada Negra para las fiestas", "type": "s", "angle": "Canas fuera para las cenas de diciembre." },
+      { "date": "13 dic", "title": "Envío a tiempo para Navidad", "type": "s", "angle": "Fecha límite de envío, sin sorpresas." },
+      { "date": "17 dic", "title": "Royal Barber, el regalo premium", "type": "s", "angle": "La línea premium como regalo." },
+      { "date": "22 dic", "title": "Último aviso de regalo", "type": "s", "angle": "Última llamada antes de Navidad." },
+      { "date": "2 ene", "title": "Año nuevo, barba nueva", "type": "e", "angle": "Empieza la rutina de crecimiento en enero." },
+      { "date": "6 ene", "title": "Día de Reyes", "type": "s", "angle": "Segunda oportunidad de regalo." },
+      { "date": "13 ene", "title": "Lista de espera 20%", "type": "l", "angle": "Abre la lista del lanzamiento." }
+    ]
+  },
+
+  "designs": [
+    { "type": "grid", "eyebrow": "Regalos · 3 dic", "title": "Kits para regalar", "body": "Para el que se cuida la barba, el cabello o las dos. Envío a todo México.", "cta": "Ver kits", "products": ["royal", "cera"] },
+    { "type": "launch", "ann": "Nuevo · Minoxidil 20%", "img": "hero20", "eyebrow": "Lista de espera", "title": "Nuestra fórmula más fuerte llega pronto", "cta": "Entrar a la lista" },
+    { "type": "progress", "eyebrow": "Tu rutina · día 35", "title": "No cortes la racha ahora", "img": "balsamo5", "progress": { "left": "Día 35", "right": "Semana 6", "pct": 83 }, "cta": "Reabastecer · $600" }
+  ],
+  "moreDesigns": 27,
+
+  "klaviyo": {
+    "flow": 1,
+    "sideStep": 8,
+    "sender": "Mel Bros Co. · sales@melbrosco.com",
+    "campaign": {
+      "name": "Kits para regalar · 3 dic",
+      "recipients": ["Suscriptores · Popup 15%", "Clientes"],
+      "exclude": ["Compró en los últimos 14 días"],
+      "subject": "Kits para regalar (y que sí va a usar)",
+      "preview": "Envío a todo México. Elige el suyo.",
+      "sendTime": "Thu, Dec 3, 2026 · 10:00 AM (CST)",
+      "sendShort": "jueves 3 dic, 10:00",
+      "design": { "type": "grid", "eyebrow": "Regalos · 3 dic", "title": "Kits para regalar", "cta": "Ver kits", "products": ["royal", "negra", "aceite", "cera"] }
+    }
+  },
+
+  "plan": {
+    "title": "Diciembre arma la base, enero lanza el 20%, febrero cosecha",
+    "months": [
+      { "name": "Diciembre: base", "weeks": "Semanas 1 a 4", "items": ["Klaviyo conectado a la tienda", "Bienvenida de 4 emails", "Rutina minoxidil prendida", "10 campañas de regalo"] },
+      { "name": "Enero: lanzamiento", "weeks": "Semanas 5 a 8", "items": ["Lista de espera del 20%", "Abre la venta del 20%", "Carrito abandonado", "10 campañas: año nuevo, Reyes"], "focus": true },
+      { "name": "Febrero: recompra", "weeks": "Semanas 9 a 12", "items": ["Recompra de pomadas", "Recuperación a 90 días", "10 campañas: San Valentín", "Revisión de resultados"] }
+    ],
+    "gate": { "t": "Antes de abrir la lista del 20%", "s": "Bienvenida y rutina minoxidil ya enviando" },
+    "metrics": ["Ingreso por flujo y campaña", "Recompra a 60 días", "Uso del cupón de bienvenida", "Tamaño de la lista del 20%", "Entregabilidad y bajas"]
+  },
+
+  "next": ["Flujos 4, 5 y 6 a detalle", "21 campañas más del calendario", "27 diseños más en marca", "Proyección con tus números reales", "Cómo conectar tu tienda a Klaviyo"]
+}
