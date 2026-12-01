@@ -1,0 +1,551 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="eyes" viewBox="0 0 40 40"><rect x="15" y="15" width="3.6" height="7" rx="1.8" fill="#fff"/><rect x="21.4" y="15" width="3.6" height="7" rx="1.8" fill="#fff"/></symbol>
+<symbol id="a-lead" viewBox="0 0 40 40"><path d="M8 6c4-3 22-2 27 3s0 16-6 21-14 9-18 5S4 9 8 6z" fill="#8b5cf6"/><use href="#eyes"/></symbol>
+<symbol id="a-maker" viewBox="0 0 40 40"><path d="M10 30c-5 0-8-4-7-8s5-6 8-5c1-5 5-8 10-7s8 4 8 8c4 0 7 3 7 6s-3 6-7 6H10z" fill="#3b82f6"/><use href="#eyes"/></symbol>
+<symbol id="a-review" viewBox="0 0 40 40"><path d="M20 3l4.5 8.5L34 9l-3 9.5L38 25l-9.5 1.5L26 36l-6-6.5L14 36l-2.5-9.5L2 25l7-6.5L6 9l9.5 2.5z" fill="#f26b3a"/><use href="#eyes"/></symbol>
+<symbol id="a-brand" viewBox="0 0 40 40"><path d="M20 3c7 7 15 14 15 22a15 15 0 0 1-30 0C5 17 13 10 20 3z" fill="#4fbfa8"/><use href="#eyes"/></symbol>
+<symbol id="a-copy" viewBox="0 0 40 40"><path d="M13 3h14l10 10v14L27 37H13L3 27V13z" fill="#f2a33a"/><use href="#eyes"/></symbol>
+<symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+<symbol id="star" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.21.61a.75.75 0 01.42 1.28l-3.05 2.97.72 4.19a.75.75 0 01-1.09.79L8 12.34l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.82 6.37a.75.75 0 01.42-1.28l4.21-.61L7.33.67A.75.75 0 018 .25z"/></symbol>
+<symbol id="arrow" viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.6L6.6 16z" stroke="#fff" stroke-width="1.3"/></symbol>
+</defs></svg>
+
+<div class="pad">
+<!-- ===== HERO ===== -->
+<section class="split" id="top">
+  <div class="left">
+    <nav class="navpill" aria-label="Main">
+      <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Lead Canvas</span>
+      <a href="#how">How it moves</a><a href="#start">Install</a><a href="#pricing">Pricing</a><a class="dk" href="#unlock">Get it free</a><a class="ghb" href="https://github.com/dieginmachin/lead-canvas" target="_blank" rel="noopener" aria-label="Star Lead Canvas on GitHub"><span class="l"><svg aria-hidden="true"><use href="#gh"/></svg>Star</span><span class="c" data-stars hidden><svg aria-hidden="true"><use href="#star"/></svg><span data-n></span></span></a>
+    </nav>
+    <div class="copy">
+      <span class="kick"><b>Open source</b> · MIT · a Claude Code skill</span>
+      <h1>Turn <span class="chip cv"><span class="ci"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.5 2.5 2.5 11.5 0 14M10 3c-2.5 2.5-2.5 11.5 0 14"/></svg></span>a lead's website</span> into a <span class="chip cb"><span class="ci"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg></span>booked call</span></h1>
+      <p class="sub">Type their site. <b>Five AI agents open a Figma-style file and build their email strategy live</b>, on their real brand: welcome email audit, flows, 30 campaigns, on-brand designs, a 90-day plan. The best part stays locked for the call.</p>
+      <form class="try" id="tryForm" autocomplete="off">
+        <label class="in" for="site"><span>https://</span><input id="site" name="site" placeholder="theirbrand.com" aria-label="A lead's website" spellcheck="false"></label>
+        <button class="cta" type="submit"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="9" opacity=".25"/><path d="M8 6.5l6 3.5-6 3.5z"/></svg>Build the canvas</button>
+      </form>
+      <div class="or">or watch it on <button type="button" data-site="northroast.co">northroast.co</button><button type="button" data-site="glowlab.mx">glowlab.mx</button><button type="button" data-site="oaktea.com">oaktea.com</button></div>
+      <div class="herobtns"><a class="starcta" href="https://github.com/dieginmachin/lead-canvas" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>Star it on GitHub<svg class="st" aria-hidden="true"><use href="#star"/></svg><b data-stars hidden><span data-n></span></b></a><a class="ghost" href="#start" style="padding:12px 16px">New to this? Start here</a></div>
+      <div class="proof"><span class="faces" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#a-lead"/></svg><svg viewBox="0 0 40 40"><use href="#a-brand"/></svg><svg viewBox="0 0 40 40"><use href="#a-maker"/></svg><svg viewBox="0 0 40 40"><use href="#a-copy"/></svg><svg viewBox="0 0 40 40"><use href="#a-review"/></svg></span><span><b>Free on GitHub.</b> Pro gets every update.</span></div>
+    </div>
+  </div>
+
+  <div class="right" aria-label="Live demo: agents building a lead canvas">
+    <span class="cloud" style="width:120px;height:30px;left:8%;top:9%" aria-hidden="true"></span>
+    <span class="cloud" style="width:90px;height:24px;right:10%;top:5%;animation-duration:44s" aria-hidden="true"></span>
+    <span class="cloud" style="width:150px;height:34px;right:22%;top:46%;opacity:.55;animation-duration:52s" aria-hidden="true"></span>
+    <div class="app" id="app">
+      <div class="app-top">
+        <span class="dt" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ttl">Your studio / <b id="hBrand">northroast.co</b> · Email strategy</span>
+        <span class="livep" id="hLive">live</span>
+        <span class="avs" aria-hidden="true"><svg viewBox="0 0 40 40" data-a="brand"><use href="#a-brand"/></svg><svg viewBox="0 0 40 40" data-a="lead"><use href="#a-lead"/></svg><svg viewBox="0 0 40 40" data-a="copy"><use href="#a-copy"/></svg><svg viewBox="0 0 40 40" data-a="maker"><use href="#a-maker"/></svg><svg viewBox="0 0 40 40" data-a="review"><use href="#a-review"/></svg></span>
+      </div>
+      <div class="app-prog"><i id="hProg"></i></div>
+      <div class="app-body">
+        <div class="side" id="hSide"><b>Frames</b><span>01 Diagnosis</span><span>02 Welcome audit</span><span>03 30 campaigns</span><span>04 Designs</span><span>05 Flows</span><span>06 90-day plan</span><span>07 On the call</span></div>
+        <div class="cv-area" id="cv">
+          <div class="fr" id="f1" style="left:4%;top:9%;width:28%;--c:var(--violet)"><span class="lbl">01 · Diagnosis</span>
+            <span class="bar k w5"></span><span class="bar d w9"></span><span class="bar d w7"></span>
+            <div class="chk"><i></i>Popup 15% on</div><div class="chk"><i></i>1 welcome email</div><div class="chk"><i></i>No routine flow</div><div class="chk"><i></i>Launch coming</div>
+          </div>
+          <div class="fr" id="f2" style="left:35%;top:9%;width:30%;--c:var(--red)"><span class="lbl">02 · Their welcome email, audited</span>
+            <div class="mail" id="hMail"><div class="h"></div><span class="bar d w7" style="margin:5px 6px"></span><div class="y"></div><div class="b"></div><div class="g"><i></i><i></i><i></i></div></div>
+            <span class="mk" style="left:78%;top:30%">1</span><span class="mk" style="left:12%;top:47%">2</span><span class="mk" style="left:70%;top:62%">3</span><span class="mk" style="left:40%;top:85%">4</span>
+          </div>
+          <div class="fr" id="f3" style="left:68%;top:9%;width:28%;--c:var(--orange)"><span class="lbl">03 · 30 campaigns</span>
+            <div class="cal" id="hCal"></div><span class="lock">+21 on the call</span>
+          </div>
+          <div class="fr" id="f4" style="left:4%;top:55%;width:28%;--c:var(--blue)"><span class="lbl">04 · Designs</span>
+            <div class="dz" id="hDz"><div class="mail"><div class="h"></div><div class="y" style="height:22px"></div><div class="b"></div></div><div class="mail" style="--bc:#1c1c1c;--bk:#333"><div class="h"></div><div class="y" style="height:22px"></div><div class="b" style="--bc:#d4a84f"></div></div><div class="mail"><div class="h"></div><div class="g" style="padding-top:5px"><i></i><i></i><i></i></div><div class="b"></div></div></div>
+          </div>
+          <div class="fr" id="f5" style="left:35%;top:55%;width:36%;--c:var(--teal)"><span class="lbl">05 · Flows</span>
+            <div class="flow" id="hFlow"><span class="nd t">Trigger</span><span class="nd">E1</span><span class="nd dl">2d</span><span class="nd">E2</span><span class="nd s">?</span><span class="nd">E3</span></div>
+            <div class="flow" style="margin-top:6px"><span class="nd t">Cart</span><span class="nd">E1</span><span class="nd dl">1d</span><span class="nd">E2</span></div>
+            <span class="lock">3 locked</span>
+          </div>
+          <div class="fr" id="f6" style="left:74%;top:55%;width:22%;--c:var(--violet)"><span class="lbl">06 · 90 days</span>
+            <div class="plan"><div><span class="bar d"></span><span class="bar"></span></div><div class="hl"><span class="bar d"></span><span class="bar"></span></div><div><span class="bar d"></span><span class="bar"></span></div></div><span class="bar w7" style="margin-top:6px"></span>
+          </div>
+          <div class="toast" id="hToast" role="status"><svg viewBox="0 0 40 40" id="hToastI"><use href="#a-brand"/></svg><span id="hToastT"></span><small id="hToastS"></small></div>
+          <div class="bookbar" id="hBook"><span><b>This is a sample.</b> The full plan on a 30-min call.</span><span class="btn" id="hBookBtn">Book call</span></div>
+          <div class="booked" id="hBooked"><b><i>✓</i>Call booked</b><small id="hBookedT">intro call with your studio</small><div class="pills"><span>30 min</span><span style="color:#2563eb">from the canvas</span></div></div>
+        </div>
+      </div>
+    </div>
+    <span class="hill" aria-hidden="true"></span><span class="hill b" aria-hidden="true"></span>
+    <div class="crew" id="crew" aria-hidden="true">
+      <span data-a="brand"><svg viewBox="0 0 40 40"><use href="#a-brand"/></svg><em>Librarian</em></span>
+      <span data-a="lead"><svg viewBox="0 0 40 40"><use href="#a-lead"/></svg><em>Strategist</em></span>
+      <span data-a="copy"><svg viewBox="0 0 40 40"><use href="#a-copy"/></svg><em>Copy</em></span>
+      <span data-a="maker"><svg viewBox="0 0 40 40"><use href="#a-maker"/></svg><em>Maker</em></span>
+      <span data-a="review"><svg viewBox="0 0 40 40"><use href="#a-review"/></svg><em>Reviewer</em></span>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance">
+  <div class="stat"><b>5</b><span>agents in one file</span></div>
+  <div class="stat"><b>9</b><span>frames per lead</span></div>
+  <div class="stat"><b>30</b><span>campaigns planned</span></div>
+  <div class="stat"><b>1</b><span>public link per lead</span></div>
+  <div class="stat"><b>0</b><span>npm packages</span></div>
+  <div class="stat"><b>MIT</b><span>open source</span></div>
+</section>
+<div class="ossbar" style="max-width:1240px;margin:8px auto 0">
+  <div class="meta"><span><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg><b style="color:var(--ink)">dieginmachin/lead-canvas</b></span><span><i></i>JavaScript</span><span>MIT license</span><span>Node 18+</span><span>no npm packages</span><span>runs in Claude Code</span></div>
+  <a class="ghb" href="https://github.com/dieginmachin/lead-canvas" target="_blank" rel="noopener"><span class="l"><svg aria-hidden="true"><use href="#star"/></svg>Star on GitHub</span><span class="c" data-stars hidden><span data-n></span></span></a>
+</div>
+
+<!-- ===== HOW IT MOVES ===== -->
+<section class="sec wrap" id="how">
+  <div class="sech rv"><h2>How it moves, <em>step by step</em></h2><p>Everything below is what your lead watches happen on their own brand. One command starts it.</p></div>
+
+  <div class="step">
+    <div class="scopy rv"><span class="n">01</span><span class="who"><svg viewBox="0 0 40 40"><use href="#a-brand"/></svg>Librarian</span><h3>Reads their brand</h3><p>Opens the site and pulls the logo, colors, products, prices and the popup offer. Everything on the canvas comes from here, so nothing is invented.</p></div>
+    <div class="scene rv d1" style="--bg:#E4F6F1" data-scene="read">
+      <div class="v-win" style="left:6%;top:12%;width:58%;height:76%"><div class="v-tb"><i></i><i></i><i></i><span class="url">theirbrand.com</span></div>
+        <div style="padding:10px;display:grid;gap:8px"><div style="height:16px;width:34%;border-radius:4px;background:#1c1c1c"></div><div style="height:92px;border-radius:8px;background:linear-gradient(135deg,#2c2a27,#6b5a45)"></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><i style="aspect-ratio:1;border-radius:6px;background:#f1ede6"></i><i style="aspect-ratio:1;border-radius:6px;background:#f1ede6"></i><i style="aspect-ratio:1;border-radius:6px;background:#f1ede6"></i><i style="aspect-ratio:1;border-radius:6px;background:#f1ede6"></i></div><span class="bar d w7"></span><span class="bar w5"></span></div>
+      </div>
+      <div class="v-chip pop" style="--c:#4fbfa8;right:6%;top:14%;transition-delay:.6s">Colors <span class="sw" style="background:#1c1c1c"></span><span class="sw" style="background:#d4a84f"></span><span class="sw" style="background:#f4efe6"></span></div>
+      <div class="v-chip pop" style="--c:#4fbfa8;right:9%;top:30%;transition-delay:1.1s">Logo, white version ✓</div>
+      <div class="v-chip pop" style="--c:#4fbfa8;right:5%;top:46%;transition-delay:1.6s">12 products + prices</div>
+      <div class="v-chip pop" style="--c:#f26b3a;right:12%;top:62%;transition-delay:2.1s">Popup: 15% off first order</div>
+      <div class="v-chip pop" style="--c:#8b5cf6;right:7%;top:78%;transition-delay:2.6s">"Coming soon" on the site</div>
+      <div class="sk" data-path="20,40|48,55|30,72|55,30" style="color:#4fbfa8"><svg viewBox="0 0 18 18" fill="#4fbfa8"><use href="#arrow"/></svg><span style="background:#4fbfa8">Librarian</span></div>
+    </div>
+  </div>
+
+  <div class="step flip">
+    <div class="scopy rv"><span class="n">02</span><span class="who"><svg viewBox="0 0 40 40"><use href="#a-lead"/></svg>Strategist</span><h3>Audits the welcome email that actually arrived</h3><p>It subscribes through their popup, waits for the real email and marks what it misses, then proposes the first email you'd send instead.</p></div>
+    <div class="scene rv d1" style="--bg:#FFEDE5" data-scene="audit">
+      <div class="v-win" style="left:7%;top:8%;width:42%;height:84%"><div class="v-tb"><i></i><i></i><i></i><span>Welcome · arrived 09:14</span></div>
+        <div style="padding:10px;display:grid;gap:7px"><div style="height:18px;background:#111;border-radius:3px"></div><span class="bar d w7"></span><div style="height:40px;background:#ffd400;border-radius:4px;display:grid;place-items:center;font:700 10px var(--mono)">WELCOME15</div><div style="height:12px;width:44%;margin:0 auto;background:#111;border-radius:3px"></div><span class="bar w9"></span><span class="bar w5"></span><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px"><i style="aspect-ratio:1;background:#f1ede6;border-radius:4px"></i><i style="aspect-ratio:1;background:#f1ede6;border-radius:4px"></i><i style="aspect-ratio:1;background:#f1ede6;border-radius:4px"></i></div></div>
+      </div>
+      <span class="mk pop" style="left:44%;top:30%;transition-delay:.5s;transform:none">1</span>
+      <span class="mk pop" style="left:9%;top:50%;transition-delay:1s;transform:none">2</span>
+      <span class="mk pop" style="left:41%;top:62%;transition-delay:1.5s;transform:none">3</span>
+      <span class="mk pop" style="left:26%;top:84%;transition-delay:2s;transform:none">4</span>
+      <div class="note pop" style="left:56%;top:10%;transition-delay:.7s"><span class="num">1</span><b>Doesn't look like the site</b>Colors and type don't match the store.</div>
+      <div class="note pop" style="left:60%;top:33%;transition-delay:1.2s"><span class="num">2</span><b>Coupon with no product</b>No reason to buy now.</div>
+      <div class="note pop" style="left:55%;top:56%;transition-delay:1.7s"><span class="num">3</span><b>Expires with no reminder</b>Nobody tells them it ends.</div>
+      <div class="note pop" style="left:62%;top:78%;transition-delay:2.2s"><span class="num">4</span><b>Then silence</b>One email, then nothing.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="scopy rv"><span class="n">03</span><span class="who"><svg viewBox="0 0 40 40"><use href="#a-copy"/></svg>Copy + Strategist</span><h3>Maps the flows, email by email</h3><p>Welcome, routine, waitlist, cart, reorder, win-back. Three in full detail with subject, preview, goal and content per email. The other three are locked for the call.</p></div>
+    <div class="scene rv d1" style="--bg:#FFF4E2" data-scene="flows">
+      <div class="fnode t pop" style="left:5%;top:20%;transition-delay:.2s">Subscribes<small>trigger</small></div>
+      <span class="wire" style="left:20%;top:27%;width:6%;transition-delay:.5s"></span>
+      <div class="fnode pop" style="left:26%;top:20%;transition-delay:.6s">E1 · instant<small>"Your 15% is here"</small></div>
+      <span class="wire" style="left:45%;top:27%;width:5%;transition-delay:.9s"></span>
+      <div class="fnode dl pop" style="left:50%;top:21%;transition-delay:1s">2 days</div>
+      <span class="wire" style="left:61%;top:27%;width:4%;transition-delay:1.2s"></span>
+      <div class="fnode pop" style="left:65%;top:20%;transition-delay:1.3s;outline:2px solid #f2a33a;outline-offset:2px">E2 · day 2<small>"Beard, hair or skin?"</small></div>
+      <div class="fnode t pop" style="left:5%;top:52%;transition-delay:1.6s">Buys<small>trigger</small></div>
+      <span class="wire" style="left:14%;top:59%;width:7%;transition-delay:1.8s"></span>
+      <div class="fnode pop" style="left:21%;top:52%;transition-delay:1.9s">Day 1<small>how to use it</small></div>
+      <span class="wire" style="left:36%;top:59%;width:5%;transition-delay:2.1s"></span>
+      <div class="fnode sp pop" style="left:41%;top:52%;transition-delay:2.2s">Bought again?<small>split</small></div>
+      <div class="fnode pop" style="left:5%;top:80%;transition-delay:2.5s;opacity:.6">Cart · Reorder · Win-back<small>🔒 detail on the call</small></div>
+      <div class="hov pop" style="right:5%;top:42%;transition-delay:2.8s"><small>Email 2 · day 2 · on hover</small><b>Beard, hair or skin? Pick your ritual</b><span>Preview: We'll tell you what to use and when.</span><span>Goal: first purchase with the 15%.</span></div>
+    </div>
+  </div>
+
+  <div class="step flip">
+    <div class="scopy rv"><span class="n">04</span><span class="who"><svg viewBox="0 0 40 40"><use href="#a-maker"/></svg>Maker</span><h3>Plans 30 campaigns and designs them on-brand</h3><p>A calendar of sales, education and launches from what the site actually sells, then three emails designed with their products, prices and colors. The rest wait for the call.</p></div>
+    <div class="scene rv d1" style="--bg:#E7F0FE" data-scene="cal">
+      <div class="v-win" style="left:5%;top:9%;width:52%;padding:12px 12px 14px"><div style="display:flex;justify-content:space-between;font:700 11px var(--hsans);margin-bottom:8px">30 campaigns<span style="font:400 10px var(--mono);color:var(--mute)">Dec · Jan · Feb</span></div><div class="bigcal" id="bigcal"></div></div>
+      <div class="em pop" style="left:61%;top:12%;transition-delay:1.4s;--r:-3deg;transform:rotate(-3deg)"><div class="h"><i></i></div><div class="p"><span class="bar k w5" style="margin:2px auto"></span><div class="ph2"></div><div class="btn" style="--bc:#e2161e"></div><div class="g2"><i></i><i></i></div></div></div>
+      <div class="em pop" style="left:73%;top:30%;transition-delay:1.8s;--bc:#1c1c1c;--bk:#2c2a27"><div class="h"><i></i></div><div class="p" style="background:#151515"><span class="bar w7" style="margin:2px auto;background:#d4a84f"></span><div class="ph2"></div><div class="btn" style="--bc:#d4a84f"></div></div></div>
+      <div class="em pop" style="left:62%;top:52%;transition-delay:2.2s"><div class="h"><i></i></div><div class="p"><span class="bar k w7" style="margin:2px auto"></span><div class="ph2" style="height:36px"></div><span class="bar" style="height:7px;background:linear-gradient(90deg,#16a34a 65%,#e9e5de 65%)"></span><div class="btn"></div></div></div>
+      <div class="v-chip pop" style="--c:#3b82f6;left:7%;bottom:7%;transition-delay:2.6s">+27 designs saved for the call</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="scopy rv"><span class="n">05</span><span class="who"><svg viewBox="0 0 40 40"><use href="#a-review"/></svg>Reviewer</span><h3>Checks it, publishes the link, drafts your reply</h3><p>Links and prices checked, screenshots taken, one public link per lead. Your reply is drafted with the link and two screenshots. It never sends for you.</p></div>
+    <div class="scene rv d1" style="--bg:#EFE9FE" data-scene="pub">
+      <div class="term" style="position:absolute;left:5%;top:9%;width:56%">
+        <div class="ln" style="transition-delay:.2s"><span class="g">$</span> node scripts/build.mjs acme</div>
+        <div class="ln m" style="transition-delay:.6s">checked 14 links, 9 prices</div>
+        <div class="ln" style="transition-delay:1s"><span class="g">$</span> node scripts/shots.mjs acme</div>
+        <div class="ln m" style="transition-delay:1.4s">overview.jpg · audit.jpg · flows.jpg</div>
+        <div class="ln" style="transition-delay:1.8s"><span class="g">✓</span> live <span class="u">…/lead-canvas/acme/</span></div>
+      </div>
+      <div class="draft pop" style="right:5%;bottom:9%;width:58%;transition-delay:2.2s">
+        <div class="hd">Re: email for Acme Co.<span class="tag">Draft · not sent</span></div>
+        <span>I put your strategy together, built on your real welcome email: <span class="lk">see it live</span>. Three things you'll see…</span>
+        <div class="att"><span><i></i>overview.jpg</span><span><i></i>audit.jpg</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCREENSHOTS ===== -->
+<section class="sec wrap" id="real">
+  <div class="sech rv"><h2>The real thing, <em>frame by frame</em></h2><p>Screenshots of a finished canvas, exactly as a lead opens it. Click through, or open a live one.</p></div>
+  <div class="shots rv">
+    <div class="stage" id="stage"><span class="tagl">Live canvas</span></div>
+    <div class="tabl" role="tablist" id="tabl"></div>
+  </div>
+</section>
+
+<!-- ===== FILM ===== -->
+<section class="sec wrap" id="film">
+  <div class="sech rv"><h2>Sixty seconds, <em>start to booked call</em></h2><p>The launch film: the audit nobody reads, the canvas that builds itself, and the call that gets booked.</p></div>
+  <div class="film rv" id="filmBox" data-src="https://dieginmachin.github.io/lead-canvas/media/launch.mp4" data-vtt="https://dieginmachin.github.io/lead-canvas/media/launch.vtt">
+    <img src="https://dieginmachin.github.io/lead-canvas/media/poster.jpg" alt="Lead Canvas launch film">
+    <button class="playb" type="button" id="filmPlay" aria-label="Play the launch film"><span><i aria-hidden="true"></i>Play the film · 1 min</span></button>
+  </div>
+</section>
+
+<!-- ===== AGENTS ===== -->
+<section class="sec wrap">
+  <div class="sech rv"><h2>Five agents, <em>one file</em></h2><p>The same studio team that designs for real clients, working where your lead can watch.</p></div>
+  <div class="agents">
+    <div class="ag rv" style="--bg:#E4F6F1"><svg viewBox="0 0 40 40"><use href="#a-brand"/></svg><h4>Librarian</h4><small>reads the brand</small><p>Logo, colors, products, prices, offers. Saves it all to the lead's file.</p></div>
+    <div class="ag rv d1" style="--bg:#EFE9FE"><svg viewBox="0 0 40 40" style="animation-delay:.4s"><use href="#a-lead"/></svg><h4>Strategist</h4><small>plans</small><p>Diagnosis, the audit, the flows, the calendar and the 90-day plan.</p></div>
+    <div class="ag rv d2" style="--bg:#FFF4E2"><svg viewBox="0 0 40 40" style="animation-delay:.8s"><use href="#a-copy"/></svg><h4>Copy</h4><small>writes</small><p>Subjects, previews and the content of every email, in the lead's language.</p></div>
+    <div class="ag rv d3" style="--bg:#E7F0FE"><svg viewBox="0 0 40 40" style="animation-delay:1.2s"><use href="#a-maker"/></svg><h4>Maker</h4><small>designs</small><p>On-brand emails from proven layouts, and the Klaviyo mockups.</p></div>
+    <div class="ag rv" style="--bg:#FFEDE5"><svg viewBox="0 0 40 40" style="animation-delay:1.6s"><use href="#a-review"/></svg><h4>Reviewer</h4><small>checks</small><p>Links, prices and facts. Anything unknown becomes a redaction bar.</p></div>
+  </div>
+</section>
+
+<!-- ===== BATCH ===== -->
+<section class="sec wrap" id="batch">
+  <div class="sech rv"><h2>One lead, or <em>the whole list</em></h2><p>Drop a CSV of the brands who replied this week. Each one gets its own canvas and link, ready to paste into your reply.</p></div>
+  <div class="batch">
+    <div class="bterm rv" id="bterm" aria-label="Terminal"></div>
+    <div class="bl rv d1"><div class="bl-h"><span>leads.csv</span><span id="bcount">0 / 6 ready</span></div><div id="blist"></div></div>
+  </div>
+</section>
+
+<!-- ===== LAYOUTS ===== -->
+<section class="sec wrap" id="layouts">
+  <div class="sech rv"><h2>Proven layouts, <em>and yours</em></h2><p>The Maker designs from layouts that sell for product brands. Add your studio's best ones and every canvas starts to look like your work.</p></div>
+  <div class="lays">
+    <div class="lay rv" style="--bg:#FFEDE5"><div class="vis"><div class="em" style="--r:-3deg"><div class="h"><i></i></div><div class="p"><span class="bar k w5" style="margin:2px auto"></span><span class="bar w7" style="margin:0 auto"></span><div class="btn" style="--bc:#e2161e"></div><div class="g2"><i></i><i></i><i></i><i></i></div></div></div></div><div class="lb"><h4>Product grid</h4><p>Gift sets and best sellers, with the code under a redaction bar.</p></div></div>
+    <div class="lay rv d1" style="--bg:#EFE9FE"><div class="vis"><div class="em" style="--r:2deg;--bc:#1c1c1c;--bk:#2c2a27"><div class="h"><i></i></div><div class="p" style="background:#151515"><span class="bar w5" style="margin:2px auto;background:#d4a84f"></span><div class="ph2"></div><div class="btn" style="--bc:#d4a84f"></div></div></div></div><div class="lb"><h4>Launch teaser</h4><p>"Coming soon" with a waitlist, from what the site announces.</p></div></div>
+    <div class="lay rv d2" style="--bg:#E3F8E8"><div class="vis"><div class="em" style="--r:-1.5deg"><div class="h"><i></i></div><div class="p"><span class="bar k w7" style="margin:2px auto"></span><div class="ph2" style="height:40px"></div><span class="bar" style="height:7px;background:linear-gradient(90deg,#16a34a 65%,#e9e5de 65%)"></span><div class="btn"></div></div></div></div><div class="lb"><h4>Progress / replenish</h4><p>"Don't break the streak": the routine and reorder email.</p></div></div>
+    <div class="lay add rv d3" style="--bg:#fff"><div class="vis"><span class="plus">+</span></div><div class="lb"><h4>Your best layouts</h4><p>Add one to the template once. The agents use it on every lead. Pro adds new ones as they ship.</p></div></div>
+  </div>
+</section>
+
+<!-- ===== START HERE (beginners) ===== -->
+<section class="sec wrap" id="start">
+  <div class="sech rv"><h2>Never used a terminal? <em>Start here.</em></h2><p>Eight steps, in order. Copy each dark box, paste it, press Enter. You only do this once; after that it's one sentence per lead.</p></div>
+  <div class="rv" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div class="os" role="group" aria-label="Your computer"><button type="button" data-os="mac" aria-pressed="true">I'm on a Mac</button><button type="button" data-os="win" aria-pressed="false">I'm on Windows</button></div>
+    <a class="starcta" href="https://github.com/dieginmachin/lead-canvas" target="_blank" rel="noopener" style="padding:10px 14px;font-size:14px"><svg aria-hidden="true"><use href="#gh"/></svg>Star it first<svg class="st" aria-hidden="true"><use href="#star"/></svg></a>
+  </div>
+  <div class="need rv">
+    <div><span class="px">01</span><b>A Mac or Windows PC</b><small>Any recent one.</small></div>
+    <div><span class="px">02</span><b>A paid Claude plan</b><small>Pro, Max or Team. Claude Code isn't in the free plan.</small></div>
+    <div><span class="px">03</span><b>A free GitHub account</b><small>github.com/signup. That's where your lead links live.</small></div>
+    <div><span class="px">04</span><b>One sitting</b><small>Setup happens once. Then each lead is one sentence.</small></div>
+  </div>
+  <div class="guide showmac" id="guide">
+    <div class="gstep rv"><span class="gn">1</span><div><h3>Open the terminal</h3>
+      <p class="mac">Press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <b>Terminal</b>, press <kbd>Enter</kbd>.</p>
+      <p class="win">Click Start, type <b>PowerShell</b>, press <kbd>Enter</kbd>.</p>
+      <p>It's a window where you type commands. Every dark box below goes in there: copy it, paste it, press <kbd>Enter</kbd>, wait until it finishes.</p><span class="time">Keep this window open for the next steps</span></div>
+      <div class="mock" style="--bg:#E7F0FE"><div class="mterm"><span class="m mac">Last login: today on ttys001</span><span class="m win">Windows PowerShell</span><br><span class="l mac">you@mac ~ %</span><span class="l win">PS C:\Users\you&gt;</span> <span style="display:inline-block;width:7px;height:13px;background:#d9d5cc;vertical-align:-2px;animation:blink 1s infinite"></span></div></div></div>
+
+    <div class="gstep rv"><span class="gn">2</span><div><h3>Install Claude Code</h3>
+      <div class="cmd mac"><pre id="k2m"><span class="p">$</span> curl -fsSL https://claude.ai/install.sh | bash</pre><button type="button" data-copy="#k2m">copy</button></div>
+      <div class="cmd win"><pre id="k2w"><span class="p">&gt;</span> irm https://claude.ai/install.ps1 | iex</pre><button type="button" data-copy="#k2w">copy</button></div>
+      <p>When it's done, <b>close the terminal and open a new one</b>, then check it worked:</p>
+      <div class="cmd"><pre id="k2c"><span class="p">$</span> claude --version</pre><button type="button" data-copy="#k2c">copy</button></div>
+      <span class="time">You see a version number = it worked</span></div>
+      <div class="mock" style="--bg:#EFE9FE"><div class="mterm"><span class="g">$</span> claude --version<br><span class="m">2.x.x (Claude Code)</span><br><span class="g">✓</span> installed</div></div></div>
+
+    <div class="gstep rv"><span class="gn">3</span><div><h3>Install Node.js, Git and Chrome</h3>
+      <p><b>Node.js:</b> go to <a href="https://nodejs.org" target="_blank" rel="noopener" style="text-decoration:underline">nodejs.org</a>, download the <b>LTS</b> version and click Next until it finishes.</p>
+      <p class="mac"><b>Git:</b> already on your Mac. The first time you use it, macOS may ask to install "command line developer tools". Click Install.</p>
+      <p class="win"><b>Git:</b> download it from <a href="https://git-scm.com/download/win" target="_blank" rel="noopener" style="text-decoration:underline">git-scm.com</a> and click Next through the installer.</p>
+      <p><b>Chrome:</b> you probably have it. If not, <a href="https://www.google.com/chrome/" target="_blank" rel="noopener" style="text-decoration:underline">google.com/chrome</a>. Then open a new terminal and check:</p>
+      <div class="cmd"><pre id="k3"><span class="p">$</span> node -v</pre><button type="button" data-copy="#k3">copy</button></div>
+      <span class="time">You need v18 or higher</span></div>
+      <div class="mock" style="--bg:#E3F8E8"><div class="mterm"><span class="g">$</span> node -v<br><span class="m">v22.x.x</span><br><span class="g">$</span> git --version<br><span class="m">git version 2.x</span></div></div></div>
+
+    <div class="gstep rv"><span class="gn">4</span><div><h3>Star it, then make your own copy</h3>
+      <p>Open <a href="https://github.com/dieginmachin/lead-canvas" target="_blank" rel="noopener" style="text-decoration:underline">the Lead Canvas repo</a>, sign in, click <b>★ Star</b> (so you get updates), then <b>Fork</b> → <b>Create fork</b>.</p>
+      <p>Now you have your own copy at <b>github.com/YOUR-NAME/lead-canvas</b>. Your lead links will live there.</p></div>
+      <div class="mock" style="--bg:#FFF4E2"><div class="mwin"><div class="tb"><i></i><i></i><i></i><span style="margin-left:6px">github.com/dieginmachin/lead-canvas</span></div><div class="bd"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><svg width="16" height="16"><use href="#gh"/></svg><b>dieginmachin / lead-canvas</b><span style="font:400 10px var(--mono);border:1px solid #d0d7de;border-radius:99px;padding:1px 7px;color:#57606a">Public</span></div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="gbtn hl"><svg width="12" height="12" style="color:#e3b341"><use href="#star"/></svg>Star</span><span class="gbtn hl" style="animation-delay:.8s">Fork</span><span class="gbtn gr">&lt;&gt; Code ▾</span></div><span class="bar d w9"></span><span class="bar w7"></span></div></div></div></div>
+
+    <div class="gstep rv"><span class="gn">5</span><div><h3>Download your copy and install the skill</h3>
+      <p>Paste these one at a time. Change <b>YOUR-NAME</b> to your GitHub username first.</p>
+      <div class="cmd"><pre id="k5"><span class="p">$</span> git clone https://github.com/YOUR-NAME/lead-canvas.git
+<span class="p">$</span> cd lead-canvas
+<span class="p">$</span> node scripts/install-skill.mjs</pre><button type="button" data-copy="#k5">copy</button></div>
+      <span class="time">The last line teaches Claude how to build a canvas</span></div>
+      <div class="mock" style="--bg:#E4F6F1"><div class="mterm"><span class="g">$</span> git clone …/lead-canvas.git<br><span class="m">Cloning into 'lead-canvas'... done.</span><br><span class="g">$</span> node scripts/install-skill.mjs<br><span class="g">✓</span> skill installed: lead-canvas</div></div></div>
+
+    <div class="gstep rv"><span class="gn">6</span><div><h3>Open Claude and put your studio on it</h3>
+      <p>Still in the same terminal, start Claude. The first time, it opens your browser to log in.</p>
+      <div class="cmd"><pre id="k6"><span class="p">$</span> claude</pre><button type="button" data-copy="#k6">copy</button></div>
+      <p>Then type this to Claude, with your details:</p>
+      <div class="cmd"><pre id="k6b"><span class="p">›</span> Set up canvas.config.json: my studio is Acme Studio, acmestudio.com, my booking link is https://cal.com/acme/30min and my GitHub username is YOUR-NAME</pre><button type="button" data-copy="#k6b">copy</button></div></div>
+      <div class="mock" style="--bg:#FFEDE5"><div class="mterm"><span style="color:#d97757">✳ Claude Code</span><br><span class="l">›</span> Set up canvas.config.json: my studio is…<br><span class="m">Updated canvas.config.json: name, url, ctaUrl, baseUrl</span></div></div></div>
+
+    <div class="gstep rv"><span class="gn">7</span><div><h3>Turn on your public links</h3>
+      <p>On GitHub, open <b>your fork</b> → <b>Settings</b> → <b>Pages</b>. Under "Build and deployment" pick <b>Deploy from a branch</b>, then <b>main</b> and <b>/docs</b>, and click <b>Save</b>.</p>
+      <span class="time">Do this once. Every canvas you publish shows up there</span></div>
+      <div class="mock" style="--bg:#E7F0FE"><div class="mwin"><div class="tb"><i></i><i></i><i></i><span style="margin-left:6px">Settings · Pages</span></div><div class="bd"><b>Build and deployment</b><span style="font-size:11px;color:var(--mute)">Source</span><span class="gbtn">Deploy from a branch ▾</span><div style="display:flex;gap:6px"><span class="gbtn">main ▾</span><span class="gbtn">/docs ▾</span><span class="gbtn gr hl">Save</span></div></div></div></div></div>
+
+    <div class="gstep rv"><span class="gn">8</span><div><h3>Make your first canvas</h3>
+      <p>Tell Claude the lead's website:</p>
+      <div class="cmd"><pre id="k8"><span class="p">›</span> make the lead canvas for theirbrand.com</pre><button type="button" data-copy="#k8">copy</button></div>
+      <p>It reads the site, asks which email to subscribe with, builds the canvas, shows you the screenshots and <b>asks before publishing</b>. Your link: <b>YOUR-NAME.github.io/lead-canvas/theirbrand/</b>. Paste it in your reply.</p>
+      <p>Got a list? Put it in a <b>leads.csv</b> and say: <b>make the lead canvases in leads.csv</b>.</p></div>
+      <div class="mock" style="--bg:#EFE9FE"><div class="mterm"><span class="l">›</span> make the lead canvas for theirbrand.com<br><span class="m">Reading theirbrand.com… welcome email saved… building…</span><br><span class="g">✓</span> live: YOUR-NAME.github.io/lead-canvas/theirbrand/</div></div></div>
+  </div>
+  <div class="trouble rv">
+    <div><b>"command not found: claude"</b>Close the terminal and open a new one. Still there? Run the install line from step 2 again.</div>
+    <div><b>"node: command not found"</b>Node.js didn't install. Download the LTS from nodejs.org again, then open a new terminal.</div>
+    <div><b>The link shows 404</b>GitHub Pages takes a minute or two. Check Settings → Pages shows a green "Your site is live".</div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="sec wrap" id="pricing">
+  <div class="sech rv"><h2>Free and open source. <em>Pro stays current.</em></h2><p>Run the public version forever, or subscribe and get every update the day it ships.</p></div>
+  <div class="plans">
+    <div class="plan2 free rv">
+      <span class="tag">Open source · MIT</span>
+      <h3>Lead Canvas</h3>
+      <div class="amt">$0<small>forever</small></div>
+      <ul>
+        <li>The repo, the Claude Code skill and the batch runner</li>
+        <li>9 frames, 5 agents, 3 built-in layouts</li>
+        <li>Your studio's name, proof and booking link</li>
+        <li>One public link per lead on your GitHub Pages</li>
+        <li>The kit: install, white label, walkthrough</li>
+      </ul>
+      <div class="gh"><code id="ghc">git clone https://github.com/dieginmachin/lead-canvas</code><button type="button" data-copy="#ghc">copy</button></div>
+      <div class="ctas"><a class="cta wh" href="#start">Install it free →</a><a class="starcta" href="https://github.com/dieginmachin/lead-canvas" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>Star<svg class="st" aria-hidden="true"><use href="#star"/></svg><b data-stars hidden><span data-n></span></b></a></div>
+      <span class="fine">Want the walkthrough film and setup prompts too? <a href="#unlock" style="text-decoration:underline">Unlock the free kit</a>.</span>
+    </div>
+    <div class="plan2 pro rv d1">
+      <span class="tag">Pro · subscription</span>
+      <h3>Every update, <em>the day it ships</em></h3>
+      <div class="amt"><span class="ph">$19</span><small>/ month</small></div>
+      <ul>
+        <li>New layouts, frames and lead-magnet modules as they ship</li>
+        <li>Skill updates when Claude Code changes</li>
+        <li>The Pro repo and changelog: pull the latest in one command</li>
+        <li>Priority answers from Diego when something breaks</li>
+        <li>Cancel any time. What you pulled is yours to keep</li>
+      </ul>
+      <span class="fine" style="color:#a9a49a">On the Pro roadmap</span>
+      <div class="feed" id="feed" aria-label="Pro roadmap"></div>
+      <div class="ctas"><a class="cta lime" href="#pricing">Join Pro →</a></div>
+      <span class="fine" style="color:#8c867d">Pro is the same open-source code, kept current for you.</span>
+    </div>
+  </div>
+  <div class="cmpw rv">
+    <table class="cmp">
+      <thead><tr><th></th><th>Open source</th><th class="hl">Pro</th></tr></thead>
+      <tbody>
+        <tr><td>Skill, 5 agents, 9 frames, batch runner</td><td class="y"></td><td class="y hl"></td></tr>
+        <tr><td>White label: your name, proof, booking link</td><td class="y"></td><td class="y hl"></td></tr>
+        <tr><td>Built-in layouts</td><td class="t">3</td><td class="t hl">3 + every new one</td></tr>
+        <tr><td>New frames and lead-magnet modules</td><td class="n"></td><td class="y hl"></td></tr>
+        <tr><td>Skill updates for new Claude Code features</td><td class="t">when you pull</td><td class="t hl">the day they ship</td></tr>
+        <tr><td>Changelog and Pro repo</td><td class="n"></td><td class="y hl"></td></tr>
+        <tr><td>Priority answers</td><td class="n"></td><td class="y hl"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== GATE ===== -->
+<section class="sec wrap" id="unlock">
+  <div class="gate rv">
+    <div class="gl">
+      <span class="k">The free kit</span>
+      <h3>Share the post. <em>Get the kit.</em></h3>
+      <p>The code and the install guide are public. The kit is the shortcut to your first sent reply. It costs one share of the LinkedIn post you came from, and your email.</p>
+      <div class="kitl">
+        <div class="kit"><span class="ic" style="--bg:#E4F6F1"><svg viewBox="0 0 40 40"><use href="#a-brand"/></svg></span><span><b>The walkthrough film</b><small>From a lead's site to a sent reply</small></span><span class="lk" data-lock>LOCKED</span></div>
+        <div class="kit"><span class="ic" style="--bg:#EFE9FE"><svg viewBox="0 0 40 40"><use href="#a-lead"/></svg></span><span><b>Setup prompts</b><small>Paste them into Claude, in order</small></span><span class="lk" data-lock>LOCKED</span></div>
+        <div class="kit"><span class="ic" style="--bg:#E7F0FE"><svg viewBox="0 0 40 40"><use href="#a-maker"/></svg></span><span><b>The batch guide</b><small>leads.csv format, one link per lead</small></span><span class="lk" data-lock>LOCKED</span></div>
+        <div class="kit"><span class="ic" style="--bg:#FFF4E2"><svg viewBox="0 0 40 40"><use href="#a-copy"/></svg></span><span><b>Build notes from Diego</b><small>What's new, by email</small></span><span class="lk" data-lock>LOCKED</span></div>
+      </div>
+    </div>
+    <div class="gr">
+      <div class="gs active" id="g1"><span class="num">1</span><div><h4>Share the post on LinkedIn</h4><p>Opens LinkedIn's share window with the post. Add a line on who you'd run it for.</p>
+        <div class="act"><button class="li" type="button" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span id="shareTxt">Share on LinkedIn</span></button><span class="wait" id="waiting">waiting for your post…</span><button class="lnk" type="button" id="sharedBtn" hidden>I shared it, continue</button></div></div></div>
+      <div class="gs locked" id="g2"><span class="num">2</span><div><h4>Where should we send it?</h4><p>Your first name and email. The kit link lands in your inbox too.</p>
+        <form class="optin" id="optin" hidden>
+          <div class="row2"><div class="fld"><label for="fn">First name</label><input id="fn" name="first_name" data-cf-element="first-name" autocomplete="given-name" required></div><div class="fld"><label for="em">Email</label><input id="em" name="email" type="email" data-cf-element="email" autocomplete="email" required></div></div>
+          <div class="fld"><label for="role">You are</label><select id="role" name="role" data-cf-element="custom-attribute:lc_role"><option value="agency-owner">An agency owner</option><option value="designer">A designer or freelancer</option><option value="in-house">In-house at a brand</option><option value="other">Something else</option></select></div>
+          <input type="hidden" name="unlock" value="linkedin-share" data-cf-element="custom-attribute:lc_unlock">
+          <button class="cta lime" type="submit" id="unlockBtn">Unlock the kit →</button>
+          <span class="tiny">One email with the kit, then the occasional build note. Unsubscribe any time.</span>
+        </form></div></div>
+      <div class="gs locked" id="g3"><span class="num">3</span><div><h4>Run it on your next lead</h4><p>Then tell Claude: "make the lead canvas for &lt;brand&gt;".</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec wrap" id="faq">
+  <div class="sech rv"><h2>Before you <em>run it</em></h2></div>
+  <div class="faq">
+    <details class="rv"><summary>What's the difference between free and Pro?</summary><p>Same code. The open-source version is what's public on GitHub today, and you update it yourself. Pro is a subscription that gets every new layout, frame, module and skill update the day it ships, plus the changelog and priority answers.</p></details>
+    <details class="rv"><summary>What do I need to run it?</summary><p>Claude Code, Node 18 or newer and Google Chrome for the screenshots. No npm packages. Each canvas publishes to GitHub Pages, one public link per lead.</p></details>
+    <details class="rv"><summary>Does it work for any brand?</summary><p>It's built for ecommerce brands with a website and a newsletter signup. If no welcome email arrives, that frame is left out and the canvas says so.</p></details>
+    <details class="rv"><summary>Can I run it on a list of leads?</summary><p>Yes. Put them in a CSV and the batch runner starts a canvas for each. Claude fills them one by one and drafts a reply per lead. Nothing is sent for you.</p></details>
+    <details class="rv"><summary>Will my leads see your brand?</summary><p>No. Your studio name, proof points and booking link come from one config file.</p></details>
+    <details class="rv"><summary>Is the Klaviyo part real?</summary><p>The Klaviyo frames are mockups of the setup and are labeled that way. The audit, products, prices and offers come from the lead's real site and emails. Nothing is invented.</p></details>
+  </div>
+</section>
+
+<!-- ===== CLOSE ===== -->
+<section class="close">
+  <div class="tape" aria-hidden="true"><div>LEAD CANVAS ✦ OPEN SOURCE ✦ ONE LEAD OR A BATCH ✦ BOOK THE CALL ✦ LEAD CANVAS ✦ OPEN SOURCE ✦ ONE LEAD OR A BATCH ✦ BOOK THE CALL ✦&nbsp;</div></div>
+  <div class="in2">
+    <span class="kick" style="color:#a9a49a;margin:0"><b style="color:#fff">Free</b> · open source · Pro for every update</span>
+    <h2>Send your next lead <em>a canvas</em>, not a PDF.</h2>
+    <p>Type their site, watch five agents build it, paste the link into your reply.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="starcta" href="https://github.com/dieginmachin/lead-canvas" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>Star on GitHub<svg class="st" aria-hidden="true"><use href="#star"/></svg><b data-stars hidden><span data-n></span></b></a><a class="cta lime" href="#start">Install it free →</a><a class="cta wh" href="#pricing">See Pro</a></div>
+  </div>
+  <div class="crewrun" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#a-brand"/></svg><svg viewBox="0 0 40 40"><use href="#a-lead"/></svg><svg viewBox="0 0 40 40"><use href="#a-copy"/></svg><svg viewBox="0 0 40 40"><use href="#a-maker"/></svg><svg viewBox="0 0 40 40"><use href="#a-review"/></svg></div>
+</section>
+
+<footer><span>Lead Canvas · by Diego Garza · Hall Of Templates</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://github.com/dieginmachin/lead-canvas" target="_blank" rel="noopener">GitHub ↗</a><a href="https://dieginmachin.github.io/lead-canvas/mel-bros/" target="_blank" rel="noopener">Live canvas ↗</a><a href="https://calendar.notion.com/meet/diegogarza/intro-call" target="_blank" rel="noopener">Book a call ↗</a><span>MIT</span></span></footer>
+</div>
+<div class="mcta" id="mcta"><a class="cta lime" href="#unlock">Unlock the free kit →</a></div>
+
+<script>
+(function(){
+var CFG={post:"",kit:"https://www.halloftemplates.com/lead-canvas-kit",shots:{overview:"https://statics.myclickfunnels.com/workspace/eQmRkq/image/24400937/file/3159edae328697b1201d3a30cf21b9ef.jpg",audit:"https://statics.myclickfunnels.com/workspace/eQmRkq/image/24400938/file/4132d88e9569ecde57a5e31825d66ea3.jpg",flows:"https://statics.myclickfunnels.com/workspace/eQmRkq/image/24400939/file/d216e1c3f130c566bc3793661f9e7f7c.jpg",campaign:"https://statics.myclickfunnels.com/workspace/eQmRkq/image/24400940/file/5de3462af82a2c52dc5c65c53feda747.jpg",klaviyo:"https://statics.myclickfunnels.com/workspace/eQmRkq/image/24400941/file/c554a2239f35b030b2c687f3cb2c8309.jpg",plan:"https://statics.myclickfunnels.com/workspace/eQmRkq/image/24400942/file/68df0d663aeede200c1e582ed9638bde.jpg"}};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function q(s,r){return (r||document).querySelector(s)}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function wait(ms){return new Promise(function(r){setTimeout(r,RM?Math.min(ms,60):ms)})}
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var AG={brand:['Librarian','#4fbfa8','a-brand'],lead:['Strategist','#8b5cf6','a-lead'],copy:['Copy','#f2a33a','a-copy'],maker:['Maker','#3b82f6','a-maker'],review:['Reviewer','#f26b3a','a-review']};
+
+/* reveals */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+qa('.rv').forEach(function(el){io.observe(el)});
+
+/* copy buttons */
+qa('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var el=q(b.getAttribute('data-copy'));var t=el.textContent.replace(/^[$>›] /gm,'');var ok=function(){b.textContent='copied';setTimeout(function(){b.textContent='copy'},1500)};var fb=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='⌘C'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb()})});
+
+/* mobile cta */
+var mcta=q('#mcta'),gateEl=q('#unlock');
+addEventListener('scroll',function(){var g=gateEl.getBoundingClientRect();mcta.classList.toggle('show',scrollY>700&&!(g.top<innerHeight&&g.bottom>0))},{passive:true});
+
+/* ===== HERO: live build ===== */
+var cv=q('#cv'),hBrand=q('#hBrand'),prog=q('#hProg'),side=qa('#hSide span'),toast=q('#hToast'),book=q('#hBook'),booked=q('#hBooked'),crew=qa('#crew span'),avs=qa('.avs svg');
+var cal=q('#hCal');for(var i=0;i<24;i++){var c=document.createElement('i');cal.appendChild(c)}
+var curs={};Object.keys(AG).forEach(function(k){var d=document.createElement('div');d.className='cur';d.innerHTML='<svg viewBox="0 0 18 18" fill="'+AG[k][1]+'"><use href="#arrow"/></svg><span style="background:'+AG[k][1]+'"><svg viewBox="0 0 40 40"><use href="#'+AG[k][2]+'"/></svg>'+AG[k][0]+'</span>';d.style.opacity='0';cv.appendChild(d);curs[k]=d});
+var leadCur=document.createElement('div');leadCur.className='cur';leadCur.innerHTML='<svg viewBox="0 0 18 18" fill="#121110"><use href="#arrow"/></svg><span style="background:#121110">The lead</span>';leadCur.style.opacity='0';cv.appendChild(leadCur);
+function goTo(cur,el,dx,dy){var r=el.getBoundingClientRect(),b=cv.getBoundingClientRect();cur.style.opacity='1';cur.style.transform='translate('+(r.left-b.left+r.width*(dx||.6))+'px,'+(r.top-b.top+r.height*(dy||.5))+'px)'}
+function say(k,t,s){q('#hToastI use').setAttribute('href','#'+AG[k][2]);q('#hToastT').innerHTML='<b>'+AG[k][0]+'</b> '+t;q('#hToastS').textContent=s;toast.classList.add('on')}
+function busy(k){crew.forEach(function(c){c.classList.toggle('busy',c.getAttribute('data-a')===k)});avs.forEach(function(a){if(a.getAttribute('data-a')===k)a.classList.add('on')})}
+function sel(id,c){qa('.fr',cv).forEach(function(f){f.classList.remove('sel')});if(id)q('#'+id).classList.add('sel')}
+function sideOn(n){side.forEach(function(s,i){s.classList.toggle('on',i===n);if(i<n)s.classList.add('done')})}
+var runId=0;
+function reset(){qa('.fr',cv).forEach(function(f){f.classList.remove('on','sel')});qa('.mk',cv).forEach(function(m){m.classList.remove('on')});qa('.nd',cv).forEach(function(n){n.classList.remove('on')});qa('#hDz .mail').forEach(function(m){m.classList.remove('on')});qa('i',cal).forEach(function(c){c.className=''});side.forEach(function(s){s.className=''});avs.forEach(function(a){a.classList.remove('on')});Object.keys(curs).forEach(function(k){curs[k].style.opacity='0'});leadCur.style.opacity='0';toast.classList.remove('on');book.classList.remove('on');booked.classList.remove('on');prog.style.width='0';q('#hLive').textContent='live'}
+async function build(site){
+  var id=++runId;var alive=function(){return id===runId};
+  reset();hBrand.textContent=site;q('#hBookedT').textContent=site.split('.')[0].replace(/^\w/,function(c){return c.toUpperCase()})+' · intro call with your studio';
+  var steps=[
+    ['brand','f1',0,'read '+site+': products, prices, colors','Reads the brand',function(){}],
+    ['lead','f1',0,'found 4 gaps in the first purchase','Plans',function(){}],
+    ['lead','f2',1,'audited the welcome email that arrived','Plans',async function(){var m=qa('#f2 .mk');for(var j=0;j<m.length;j++){if(!alive())return;m[j].classList.add('on');await wait(260)}}],
+    ['copy','f3',2,'planned 30 campaigns: sales, education, launch','Writes',async function(){var cs=qa('i',cal),t=['s','e','l','e','s','','e','l','s','e','','s'];for(var j=0;j<cs.length;j++){if(!alive())return;cs[j].className=t[j%t.length];await wait(40)}}],
+    ['maker','f4',3,'designed 3 emails on their palette','Designs',async function(){var m=qa('#hDz .mail');for(var j=0;j<m.length;j++){if(!alive())return;m[j].classList.add('on');await wait(260)}}],
+    ['copy','f5',4,'wrote the welcome flow: 4 emails','Writes',async function(){var n=qa('#f5 .nd');for(var j=0;j<n.length;j++){if(!alive())return;n[j].classList.add('on');await wait(120)}}],
+    ['lead','f6',5,'opened the 90-day plan','Plans',function(){}],
+    ['review','f2',6,'checked links and prices','Reviews',function(){}]
+  ];
+  for(var s=0;s<steps.length;s++){
+    if(!alive())return;var st=steps[s],k=st[0],f=q('#'+st[1]);
+    busy(k);sideOn(st[2]);f.classList.add('on');sel(st[1]);goTo(curs[k],f,.55+Math.random()*.3,.4+Math.random()*.4);
+    Object.keys(curs).forEach(function(o){if(o!==k&&curs[o].style.opacity==='1'){var any=qa('.fr.on',cv);goTo(curs[o],any[Math.floor(Math.random()*any.length)],Math.random(),Math.random())}});
+    say(k,st[3],st[4]);await st[5]();prog.style.width=Math.round((s+1)/steps.length*100)+'%';await wait(1250);
+  }
+  if(!alive())return;
+  sel(null);toast.classList.remove('on');busy(null);sideOn(7);q('#hLive').textContent='ready';
+  await wait(400);book.classList.add('on');leadCur.style.opacity='1';leadCur.style.transform='translate(20px,'+(cv.clientHeight-20)+'px)';await wait(700);
+  var btn=q('#hBookBtn');goTo(leadCur,btn,.5,.6);await wait(1300);if(!alive())return;
+  btn.classList.add('press');await wait(220);btn.classList.remove('press');book.classList.remove('on');booked.classList.add('on');
+  await wait(3600);if(!alive())return;
+  var next=['northroast.co','glowlab.mx','oaktea.com'];var cur=next.indexOf(site);build(next[(cur+1)%next.length]);
+}
+var started=false;
+var hIO=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;build('northroast.co')}});hIO.observe(q('#app'));
+q('#tryForm').addEventListener('submit',function(e){e.preventDefault();var v=q('#site').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'').toLowerCase();if(!v)v='theirbrand.com';if(v.indexOf('.')<0)v+='.com';started=true;build(v.slice(0,40));if(innerWidth<960)q('#app').scrollIntoView({behavior:'smooth',block:'center'})});
+qa('.or button').forEach(function(b){b.addEventListener('click',function(){q('#site').value=b.getAttribute('data-site');started=true;build(b.getAttribute('data-site'))})});
+
+/* ===== scenes: replay on view ===== */
+var bc=q('#bigcal');var CT=['s','e','','l','e','s','','e','l','','s','e','s','','l','e','','s','e','l','s','lk','lk','lk','lk','lk','lk','lk'];CT.forEach(function(){bc.appendChild(document.createElement('i'))});
+function sceneExtra(sc){
+  if(sc.getAttribute('data-scene')==='cal'){var cs=qa('i',bc);cs.forEach(function(c){c.className=''});cs.forEach(function(c,j){setTimeout(function(){c.className=CT[j]},RM?0:120+j*45)})}
+  if(sc.getAttribute('data-scene')==='read'){var sk=q('.sk',sc),pts=sk.getAttribute('data-path').split('|'),j=0;(function mv(){if(!sc.classList.contains('play'))return;var p=pts[j%pts.length].split(',');sk.style.transform='translate('+(sc.clientWidth*p[0]/100)+'px,'+(sc.clientHeight*p[1]/100)+'px)';j++;setTimeout(mv,1300)})()}
+}
+qa('.scene').forEach(function(sc){var t=null;var o=new IntersectionObserver(function(es){var e=es[0];if(e.isIntersecting){sc.classList.add('play');sceneExtra(sc);if(!RM)t=setInterval(function(){sc.classList.remove('play');setTimeout(function(){sc.classList.add('play');sceneExtra(sc)},700)},9000)}else{sc.classList.remove('play');clearInterval(t)}},{threshold:.35});o.observe(sc)});
+
+/* ===== screenshots tabs ===== */
+var FR=[['overview','The whole canvas','9 frames, built live'],['audit','Welcome audit','their real email, marked up'],['flows','Flows','6 flows, 3 in full detail'],['klaviyo','Klaviyo flow','mockup, trigger to last email'],['campaign','First campaign','scheduled, on-brand'],['plan','90-day plan','ends in booking the call']];
+var stage=q('#stage'),tabl=q('#tabl'),ti=0,tt=null,DUR=6000;
+FR.forEach(function(f,i){var im=document.createElement('img');im.src=CFG.shots[f[0]];im.alt=f[1];im.loading='lazy';stage.appendChild(im);var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>0'+(i+1)+'</b><span>'+f[1]+'<small>'+f[2]+'</small></span><i class="pb"></i>';b.addEventListener('click',function(){showTab(i,true)});tabl.appendChild(b)});
+function showTab(i,user){ti=i;qa('img',stage).forEach(function(im,j){im.classList.toggle('on',j===i)});qa('.tab',tabl).forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');var pb=t.querySelector('.pb');pb.style.animation='none';void pb.offsetWidth;pb.style.animation='';t.style.setProperty('--dur',(user?DUR*2:DUR)+'ms')});clearTimeout(tt);if(!RM)tt=setTimeout(function(){showTab((ti+1)%FR.length)},user?DUR*2:DUR)}
+showTab(0);clearTimeout(tt);var sIO=new IntersectionObserver(function(es){if(es[0].isIntersecting){sIO.disconnect();showTab(0)}});sIO.observe(stage);
+
+/* ===== film ===== */
+var fb=q('#filmBox'),fp=q('#filmPlay');
+if(!fb.getAttribute('data-src')||fb.getAttribute('data-src').indexOf('{{')===0){fp.querySelector('span').lastChild.textContent='Film coming soon';fp.disabled=true;var im=fb.querySelector('img');if(!im.getAttribute('src')||im.getAttribute('src').indexOf('{{')===0)im.src=CFG.shots.overview}
+fp.addEventListener('click',function(){var v=document.createElement('video');v.src=fb.getAttribute('data-src');v.controls=true;v.playsInline=true;v.autoplay=true;v.poster=fb.querySelector('img').src;var vtt=fb.getAttribute('data-vtt');if(vtt&&vtt.indexOf('{{')!==0){var tr=document.createElement('track');tr.kind='captions';tr.srclang='en';tr.label='English';tr.src=vtt;v.appendChild(tr)}fb.innerHTML='';fb.appendChild(v);v.play().catch(function(){})});
+
+/* ===== batch ===== */
+var LEADS=[['acme','acme.com','brand'],['north-roast','northroast.co','lead'],['glow-lab','glowlab.mx','copy'],['palo-santo','palosanto.shop','maker'],['oak-tea','oaktea.com','review'],['sal-de-mar','saldemar.mx','brand']];
+var blist=q('#blist'),bterm=q('#bterm');
+LEADS.forEach(function(l){var r=document.createElement('div');r.className='br';r.innerHTML='<svg viewBox="0 0 40 40"><use href="#'+AG[l[2]][2]+'"/></svg><span>'+l[0]+' <span class="dm">'+l[1]+'</span></span><span class="st">queued</span>';blist.appendChild(r)});
+async function runBatch(){
+  var rows=qa('.br',blist);rows.forEach(function(r){r.className='br';var s=r.querySelector('.st');s.className='st';s.textContent='queued'});q('#bcount').textContent='0 / 6 ready';
+  bterm.innerHTML='';function ln(h){var d=document.createElement('div');d.innerHTML=h;bterm.appendChild(d)}
+  ln('<span class="g">$</span> node scripts/batch.mjs leads.csv');await wait(500);ln('<span class="m">6 leads · 6 started, need filling</span>');await wait(500);ln('<span class="l">›</span> make the lead canvases in leads.csv');await wait(700);
+  var ready=0;
+  for(var i=0;i<rows.length;i++){var r=rows[i],s=r.querySelector('.st');r.classList.add('cur2');s.className='st b';s.textContent='building';ln('<span class="m">'+LEADS[i][0]+': brand, welcome email, flows, designs…</span>');await wait(900);
+    if(LEADS[i][0]==='palo-santo'){s.className='st w';s.textContent='needs welcome email';ln('<span class="y">'+LEADS[i][0]+': no welcome email yet, skipped the audit</span>')}else{s.className='st ok';s.textContent='link ready';ready++;ln('<span class="g">✓</span> '+LEADS[i][0]+' <span class="m">→ /'+LEADS[i][0]+'/</span>')}
+    q('#bcount').textContent=ready+' / 6 ready';r.classList.remove('cur2');while(bterm.children.length>11)bterm.removeChild(bterm.firstChild);await wait(250)}
+  ln('<span class="g">✓</span> '+ready+' links · '+ready+' replies drafted · 0 sent');
+  if(!RM){await wait(5000);runBatch()}
+}
+var bIO=new IntersectionObserver(function(es){if(es[0].isIntersecting){bIO.disconnect();runBatch()}},{threshold:.3});bIO.observe(bterm);
+
+/* ===== pro feed ===== */
+var FEED=[['NEXT','Layout: bundle builder'],['NEXT','Frame: SMS flow'],['NEXT','Module: quiz lead magnet'],['NEXT','Layout: founder letter'],['NEXT','Batch: resume a half-done list'],['NEXT','Skill: new Claude Code features']];
+var feed=q('#feed'),fi=0;function addFeed(){var x=FEED[fi%FEED.length];fi++;var d=document.createElement('div');d.innerHTML='<i>'+x[0]+'</i><b>'+x[1]+'</b>';feed.insertBefore(d,feed.firstChild);while(feed.children.length>4)feed.removeChild(feed.lastChild)}
+for(var k=0;k<3;k++)addFeed();var fIO=new IntersectionObserver(function(es){if(es[0].isIntersecting){fIO.disconnect();if(!RM)setInterval(addFeed,2200)}});fIO.observe(feed);
+
+/* ===== GitHub stars ===== */
+(function(){var m=/github\.com\/([^\/]+\/[^\/#?]+)/.exec("https://github.com/dieginmachin/lead-canvas");if(!m||!window.fetch)return;
+  fetch('https://api.github.com/repos/'+m[1]).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||typeof d.stargazers_count!=='number'||d.stargazers_count<1)return;var n=d.stargazers_count>=1000?(d.stargazers_count/1000).toFixed(1).replace(/\.0$/,'')+'k':String(d.stargazers_count);qa('[data-stars]').forEach(function(el){el.hidden=false;var t=el.querySelector('[data-n]');if(t)t.textContent=n})}).catch(function(){})})();
+
+/* ===== beginner guide: Mac / Windows ===== */
+var guide=q('#guide'),osb=qa('.os button');
+function setOS(os){guide.className='guide show'+os;osb.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-os')===os?'true':'false')})}
+osb.forEach(function(b){b.addEventListener('click',function(){setOS(b.getAttribute('data-os'))})});
+if(/Win/i.test(navigator.platform||navigator.userAgent))setOS('win');
+
+/* ===== gate ===== */
+var g1=q('#g1'),g2=q('#g2'),g3=q('#g3'),form=q('#optin'),waiting=q('#waiting'),sharedBtn=q('#sharedBtn'),pending=0;
+function unlock2(){store.set('lc_shared',String(Date.now()));g1.className='gs done';g2.className='gs active';form.hidden=false;waiting.classList.remove('on');sharedBtn.hidden=true;q('#shareTxt').textContent='Shared';setTimeout(function(){try{q('#fn').focus({preventScroll:true})}catch(e){}},250)}
+if(store.get('lc_shared'))unlock2();
+q('#shareBtn').addEventListener('click',function(){var url=CFG.post&&CFG.post.indexOf('{{')!==0?CFG.post:location.href.split('#')[0];var share='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);var w=window.open(share,'li-share','width=620,height=680');if(!w)location.href=share;pending=Date.now();waiting.classList.add('on');setTimeout(function(){if(g1.className!=='gs done')sharedBtn.hidden=false},9000)});
+function back(){if(pending&&Date.now()-pending>7000&&document.visibilityState==='visible')unlock2()}
+addEventListener('focus',back);document.addEventListener('visibilitychange',back);sharedBtn.addEventListener('click',unlock2);
+form.addEventListener('submit',function(e){store.set('lc_unlocked','1');qa('[data-lock]').forEach(function(l){l.textContent='UNLOCKED';l.classList.add('open')});g2.className='gs done';g3.className='gs active';if(!window.CfSdk){e.preventDefault();var b=q('#unlockBtn');b.disabled=true;b.textContent='Opening the kit…';setTimeout(function(){location.href=CFG.kit},700)}});
+})();
+</script>
