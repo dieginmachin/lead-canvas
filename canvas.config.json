@@ -1,5 +1,14 @@
 {
   "baseUrl": "https://dieginmachin.github.io/lead-canvas",
   "ctaUrl": "https://calendar.notion.com/meet/diegogarza/intro-call",
-  "studioName": "Email Studio"
+  "studio": {
+    "name": "Emaily",
+    "url": "https://tryemaily.com.mx",
+    "proof": [
+      "<b>Klaviyo</b> Partner",
+      "<b>Shopify</b> Partner",
+      "<b>+$34M USD</b> en email revenue",
+      "<b>+50</b> tiendas desde 2021"
+    ]
+  }
 }

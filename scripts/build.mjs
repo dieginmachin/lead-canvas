@@ -14,8 +14,8 @@ const inline = args.includes('--inline');
 const only = args.find((a) => !a.startsWith('--'));
 
 const tpl = readFileSync(join(root, 'template/canvas.html'), 'utf8');
-const css = readFileSync(join(root, 'template/canvas.css'), 'utf8');
-const js = readFileSync(join(root, 'template/canvas.js'), 'utf8');
+const css = readFileSync(join(root, 'template/canvas.css'), 'utf8') + '\n' + readFileSync(join(root, 'template/intro.css'), 'utf8');
+const js = readFileSync(join(root, 'template/intro.js'), 'utf8') + '\n' + readFileSync(join(root, 'template/canvas.js'), 'utf8');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif' };
 
@@ -46,7 +46,7 @@ function page(d, imgUrl) {
     `<meta property="og:title" content="${esc(d.title)}">`,
     `<meta property="og:description" content="${esc(d.description || '')}">`,
     `<meta property="og:url" content="${esc(url)}">`,
-    `<meta property="og:image" content="${esc(url)}shots/overview.png">`,
+    `<meta property="og:image" content="${esc(url)}shots/overview.jpg">`,
     `<meta name="twitter:card" content="summary_large_image">`,
   ].join('\n') : '';
   return tpl
@@ -55,6 +55,7 @@ function page(d, imgUrl) {
     .replace('{{OG}}', og)
     .replace('{{CSS}}', () => css)
     .replace('{{DATA}}', () => JSON.stringify(data).replace(/</g, '\\u003c'))
+    .replace('{{STUDIO}}', () => JSON.stringify(cfg.studio || { name: cfg.studioName || 'Email Studio' }).replace(/</g, '\\u003c'))
     .replace('{{JS}}', () => js);
 }
 

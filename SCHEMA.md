@@ -22,6 +22,7 @@ Images live in `leads/<slug>/img/` and are referenced as `img/<file>`.
 | `klaviyo` | `flow` (index of the flow to show built in Klaviyo), `sideStep` (index of the step whose email shows in the side panel), `sender`, `campaign` `{ name, recipients[], exclude[], subject, preview, sendTime, sendShort, design }` |
 | `plan` | `title`, `months` (3 × `{ name, weeks, items[], focus? }`), `gate` `{ t, s }`, `metrics[]` |
 | `next` | What is left for the call (list) |
+| `intro` | Optional. Overrides for the loading screen: `headline` (wrap the brand in `[ ]` for the green marker), `eyebrow`, `products` (ids for the card fan, max 5). By default it greets `contact.name` and fans the first 5 products |
 | `refollowMs` | Optional. Milliseconds of inactivity before the camera follows the agents again (default 4000) |
 
 Rules for the copy: real facts only (prices, products and dates from the lead's site or emails). No invented results or revenue. Anything we do not know yet is shown as a redaction bar or saved for the call.

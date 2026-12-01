@@ -13,11 +13,12 @@ const REFOLLOW_MS = D.refollowMs || 4000;
 const rootStyle = document.documentElement.style;
 if (B.colors) { if (B.colors.ink) rootStyle.setProperty('--ink', B.colors.ink); if (B.colors.accent) rootStyle.setProperty('--red', B.colors.accent); if (B.colors.gold) rootStyle.setProperty('--gold', B.colors.gold); if (B.colors.bone) rootStyle.setProperty('--bone', B.colors.bone); }
 $('fileName').textContent = B.name + ' · Estrategia de email';
+document.querySelector('.crumb .path').textContent = ((window.STUDIO && window.STUDIO.name) || 'Email Studio') + ' / ';
 document.querySelectorAll('.cta-link').forEach((a, i) => { a.href = D.cta.url; if (i === 0) a.textContent = D.cta.label || 'Agendar 30 min'; });
 const nFlows = D.flows.length, nEmails = D.flows.reduce((n, f) => n + (f.locked ? (f.slots || []).length : f.steps.filter((s) => s.type === 'email').length), 0);
 const nOpen = D.flows.filter((f) => !f.locked).length, nCal = D.calendar.total || 30, nCalShown = D.calendar.items.length;
 $('ctaLine').textContent = 'Los ' + nFlows + ' flujos, las ' + nCal + ' campañas y todos los diseños los vemos juntos en 30 min.';
-$('sideNote').textContent = 'Lo armó Email Studio con lo público de tu sitio' + (D.audit ? ' y tu bienvenida real' : '') + '. Con tus datos queda mucho más afinado.';
+$('sideNote').textContent = 'Lo armó ' + ((window.STUDIO && window.STUDIO.name) || 'Email Studio') + ' con lo público de tu sitio' + (D.audit ? ' y tu bienvenida real' : '') + '. Con tus datos queda mucho más afinado.';
 
 /* ---------- layout ---------- */
 const flowsH = 96 + D.flows.reduce((h, f) => h + (f.locked ? 92 : 118) + 12, 0);
@@ -420,5 +421,6 @@ async function idle(my) {
 $('replay').addEventListener('click', () => { setFollow(true); play(); });
 addEventListener('resize', () => { if (follow) { camFrame ? goFrame(camFrame, false) : fitAll(false); } });
 fitAll(false);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(play); else play();
+const STUDIO = window.STUDIO || { name: 'Email Studio' };
+(window.LeadIntro ? window.LeadIntro.run(D, STUDIO) : Promise.resolve()).then(play);
 })();

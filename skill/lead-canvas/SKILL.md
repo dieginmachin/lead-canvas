@@ -18,7 +18,7 @@ Goal: the lead sees real work on their own brand, enough to trust it, not enough
 5. **Fill `lead.json`.** Follow `SCHEMA.md`. 4 findings, 4 audit issues with marker positions, 3 detailed flows with full step detail (subject, preview, goal, content) and 3 locked ones, 9 visible campaigns, 3 designs, the Klaviyo flow and campaign, the 90-day plan. Spanish unless the lead writes in another language. No invented numbers. Delete the `_todo` line.
 6. **Build and look.** `node scripts/build.mjs <slug>` then `node scripts/shots.mjs <slug>`. Open every PNG in `docs/<slug>/shots/` and fix overlaps or text that runs out of its box. Serve `docs/` locally and watch the live run once in the browser.
 7. **Publish.** Commit and push to `main` (Diego asked for this repo to be public; confirm before the first push of each new lead). GitHub Pages serves it at `https://dieginmachin.github.io/lead-canvas/<slug>/` within a minute or two. Open the URL to confirm.
-8. **Draft the reply** (never send): short, in Diego's voice, the link, 3 bullets of what they will see, the booking link, and attach `shots/overview.png` and `shots/audit.png`.
+8. **Draft the reply** (never send): short, in Diego's voice, the link, 3 bullets of what they will see, the booking link, and attach `shots/overview.jpg` and `shots/audit.jpg`.
 
 ## Rules
 

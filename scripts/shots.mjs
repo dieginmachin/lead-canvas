@@ -1,7 +1,8 @@
 // Takes the PNG screenshots for a built lead: overview + one per frame.
 // Usage: node scripts/shots.mjs <slug>     (run build first)
-// Writes docs/<slug>/shots/*.png. overview.png is also the link preview image (og:image).
-import { mkdirSync } from 'node:fs';
+// Writes docs/<slug>/shots/*.png. overview.jpg is also the link preview image (og:image).
+import { mkdirSync, rmSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { screenshot } from './chrome.mjs';
@@ -14,6 +15,9 @@ const out = join(root, 'docs', slug, 'shots');
 mkdirSync(out, { recursive: true });
 const views = { overview: 'final', audit: 'final-audit', flows: 'final-flows', klaviyo: 'final-klaviyo', campaign: 'final-campaign', plan: 'final-plan' };
 for (const [name, hash] of Object.entries(views)) {
-  screenshot(`${page}#${hash}`, join(out, `${name}.png`), { width: 1440, height: 900, scale: name === 'overview' ? 1 : 2, wait: 5000 });
-  console.log(`shots/${name}.png`);
+  const png = join(out, `${name}.png`);
+  screenshot(`${page}#${hash}`, png, { width: 1440, height: 900, scale: 1.5, wait: 5000 });
+  // Smaller files for the repo and the link preview: JPG via macOS sips when available.
+  if (existsSync('/usr/bin/sips')) { execFileSync('/usr/bin/sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '70', png, '--out', join(out, `${name}.jpg`)], { stdio: 'ignore' }); rmSync(png); console.log(`shots/${name}.jpg`); }
+  else console.log(`shots/${name}.png`);
 }
