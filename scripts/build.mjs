@@ -14,8 +14,8 @@ const inline = args.includes('--inline');
 const only = args.find((a) => !a.startsWith('--'));
 
 const tpl = readFileSync(join(root, 'template/canvas.html'), 'utf8');
-const css = readFileSync(join(root, 'template/canvas.css'), 'utf8') + '\n' + readFileSync(join(root, 'template/intro.css'), 'utf8');
-const js = readFileSync(join(root, 'template/intro.js'), 'utf8') + '\n' + readFileSync(join(root, 'template/canvas.js'), 'utf8');
+const css = readFileSync(join(root, 'template/canvas.css'), 'utf8') + '\n' + readFileSync(join(root, 'template/intro.css'), 'utf8') + '\n' + readFileSync(join(root, 'template/designs.css'), 'utf8');
+const js = readFileSync(join(root, 'template/designs.js'), 'utf8') + '\n' + readFileSync(join(root, 'template/intro.js'), 'utf8') + '\n' + readFileSync(join(root, 'template/canvas.js'), 'utf8');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif' };
 

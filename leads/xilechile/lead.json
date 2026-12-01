@@ -1,0 +1,803 @@
+{
+  "slug": "xilechile",
+  "lang": "es",
+  "title": "Xile.Chile · Estrategia de email",
+  "description": "Estrategia de email en vivo para Xile.Chile: bienvenida auditada, 6 flujos, 30 campañas, diseños re-skin en marca y plan de 90 días.",
+  "brand": {
+    "name": "Xile.Chile",
+    "domain": "xilechile.com",
+    "logo": "img/logo-white.png",
+    "colors": {
+      "ink": "#0b0b0b",
+      "accent": "#00a0b0",
+      "gold": "#ffc20e",
+      "bone": "#f6f3ee"
+    },
+    "font": "Montserrat",
+    "style": {
+      "font": "Montserrat",
+      "dark": "#0b0b0b",
+      "pop": "#00a0b0",
+      "rainbow": [
+        "#f26522",
+        "#ffc20e",
+        "#7ac143",
+        "#2e8fd6",
+        "#e94e9b"
+      ]
+    }
+  },
+  "contact": {
+    "name": "Eugenia",
+    "initials": "ER"
+  },
+  "cta": {
+    "url": "https://calendar.notion.com/meet/diegogarza/intro-call",
+    "label": "Agendar 30 min"
+  },
+  "intro": {
+    "products": [
+      "mix-ahogado",
+      "tirimix",
+      "mixto",
+      "splashers",
+      "watermelon"
+    ]
+  },
+  "products": {
+    "mix-ahogado": {
+      "name": "Mixto Ahogado",
+      "price": "$190",
+      "img": "img/mix-ahogado.jpg"
+    },
+    "tirimix": {
+      "name": "Tirimix",
+      "price": "$250",
+      "img": "img/tirimix.jpg"
+    },
+    "mixto": {
+      "name": "Mixto",
+      "price": "$240",
+      "img": "img/mixto.jpg"
+    },
+    "splashers": {
+      "name": "Splashers",
+      "price": "$340",
+      "img": "img/splashers.jpg"
+    },
+    "watermelon": {
+      "name": "Watermelon Mix",
+      "price": "$200",
+      "img": "img/watermelon.jpg"
+    },
+    "panditas-ahogadas": {
+      "name": "Ositos Ahogados",
+      "price": "$170",
+      "img": "img/panditas-ahogadas.jpg"
+    },
+    "gusanos-ahogados": {
+      "name": "Gusanos Ahogados",
+      "price": "$170",
+      "img": "img/gusanos-ahogados.jpg"
+    },
+    "jellys-picantes": {
+      "name": "Sandiitas",
+      "price": "$190",
+      "img": "img/jellys-picantes.jpg"
+    },
+    "cherry-bomb": {
+      "name": "Cherry Bomb",
+      "price": "$160",
+      "img": "img/cherry-bomb.jpg"
+    },
+    "bomb-mix": {
+      "name": "Bomb Mix",
+      "price": "$160",
+      "img": "img/bomb-mix.jpg"
+    },
+    "vales-mix": {
+      "name": "Vale's Mix",
+      "price": "$260",
+      "img": "img/vales-mix.jpg"
+    },
+    "fettuxile": {
+      "name": "Fettuxile",
+      "price": "$250",
+      "img": "img/fettuxile.jpg"
+    },
+    "ski-dots": {
+      "name": "Ski Dots",
+      "price": "$220",
+      "img": "img/ski-dots.jpg"
+    },
+    "tiritas-de-sandia": {
+      "name": "Tiritas de Sandía",
+      "price": "$250",
+      "img": "img/tiritas-de-sandia.jpg"
+    },
+    "tiritas-manzana-fresa": {
+      "name": "Tiritas Manzana-Fresa",
+      "price": "$260",
+      "img": "img/tiritas-manzana-fresa.jpg"
+    },
+    "berry-mix": {
+      "name": "Berry Mix",
+      "price": "$200",
+      "img": "img/berry-mix.jpg"
+    },
+    "sour-patch": {
+      "name": "SP",
+      "price": "$240",
+      "img": "img/sour-patch.jpg"
+    },
+    "chile-en-polvo": {
+      "name": "Xile Chilito",
+      "price": "$60",
+      "img": "img/chile-en-polvo.jpg"
+    },
+    "xtreme": {
+      "name": "Rainbow Bites",
+      "price": "$65",
+      "img": "img/xtreme.jpg"
+    }
+  },
+  "diagnosis": {
+    "source": "leyó xilechile.com: 22 dulces de $60 a $340",
+    "eyebrow": "Lo que vimos en xilechile.com",
+    "headlineHtml": "Ya tienes Klaviyo y un popup que capta. <u>Falta que cada correo venda la siguiente bolsa.</u>",
+    "findings": [
+      {
+        "t": "Klaviyo y popup de 10% activos",
+        "s": "Pide nombre, correo y cumpleaños: base perfecta para personalizar.",
+        "log": "encontró el popup de Klaviyo: 10% y fecha de cumpleaños"
+      },
+      {
+        "t": "Bienvenida de 1 correo",
+        "s": "Cupón de 10 días y, hasta hoy, ningún seguimiento.",
+        "log": "marcó: la bienvenida es un solo correo"
+      },
+      {
+        "t": "22 dulces de $60 a $340",
+        "s": "Precio de antojo: ideal para recompra frecuente y bundles.",
+        "log": "leyó el catálogo: 22 dulces de $60 a $340"
+      },
+      {
+        "t": "Recetas y “Arma tu bundle” en el sitio",
+        "s": "Contenido listo para campañas que no son solo descuento.",
+        "log": "encontró las recetas y el armador de bundles"
+      }
+    ],
+    "idea": {
+      "title": "Convertir el antojo en hábito.",
+      "body": "Cada correo empuja la siguiente bolsa: bienvenida, recompra a las 3 semanas, cumpleaños y bundles del mes."
+    }
+  },
+  "audit": {
+    "headline": "Te suscribimos el 1 de diciembre. Llegó 1 correo.",
+    "meta": "POPUP 10% · 10:47",
+    "from": "Xile.Chile",
+    "subject": "¡Bienvenido! Aquí está tu código de 10% en tu primera compra.",
+    "received": 1,
+    "image": "img/welcome.jpg",
+    "frameH": 1010,
+    "issues": [
+      {
+        "t": "Los títulos son imágenes",
+        "s": "Si las imágenes no cargan, se pierde el “Bienvenido” y el mensaje.",
+        "x": 90,
+        "y": 47
+      },
+      {
+        "t": "Cupón de 10 días sin recordatorio",
+        "s": "La urgencia existe, pero ningún correo avisa antes de que venza.",
+        "x": 92,
+        "y": 92
+      },
+      {
+        "t": "Los productos llegan muy abajo",
+        "s": "Después de una textura enorme. Primero hay que mostrar qué comprar.",
+        "x": 10,
+        "y": 98
+      },
+      {
+        "t": "Detalles que restan confianza",
+        "s": "Íconos de redes cruzados, productos a myshopify.com y “Our candies” en inglés.",
+        "x": 88,
+        "y": 4
+      }
+    ],
+    "proposal": {
+      "count": 4,
+      "e1": {
+        "type": "sticker",
+        "ref": "Festy Bites · Welkom",
+        "titleHtml": "Bienvenido a tu <span class=\"xrt\">nueva adicción</span>",
+        "img": "mix-ahogado",
+        "badge": "10%",
+        "badgeSub": "1ª COMPRA",
+        "body": "Tu código para la primera bolsa. Aquí van las favoritas.",
+        "code": "XILE",
+        "cta": "Usar mi 10%",
+        "products": [
+          "tirimix",
+          "mix-ahogado",
+          "watermelon"
+        ]
+      },
+      "minis": [
+        {
+          "tag": "E2 · Día 2",
+          "title": "¿Qué tan enchilado?",
+          "kind": "products",
+          "products": [
+            "xtreme",
+            "mixto",
+            "mix-ahogado"
+          ],
+          "note": "Suave · Medio · Ahogado"
+        },
+        {
+          "tag": "E3 · Día 4",
+          "title": "Lo que dicen",
+          "kind": "reviews",
+          "cta": "Ver reseñas"
+        },
+        {
+          "tag": "E4 · Día 8",
+          "title": "Tu 10% vence",
+          "kind": "countdown",
+          "cta": "Usarlo hoy"
+        }
+      ]
+    }
+  },
+  "flows": [
+    {
+      "name": "Bienvenida",
+      "goal": "Del 10% a la primera bolsa",
+      "trigger": {
+        "label": "Se suscribe en el popup",
+        "kv": "Added to List",
+        "kvFilter": "Popup 10%"
+      },
+      "steps": [
+        {
+          "type": "email",
+          "when": "E1 · al instante",
+          "subject": "Bienvenido a tu nueva adicción",
+          "preview": "Tu 10% para la primera bolsa (y nuestras favoritas).",
+          "goal": "Primera compra con el cupón",
+          "content": [
+            "Código en texto vivo, no en imagen",
+            "3 favoritos con precio",
+            "Botón que aplica el 10%"
+          ]
+        },
+        {
+          "type": "delay",
+          "label": "2 días",
+          "kv": "Wait 2 days"
+        },
+        {
+          "type": "email",
+          "when": "E2 · día 2",
+          "subject": "¿Qué tan enchilado eres?",
+          "preview": "Te decimos cuál es tu dulce según tu nivel.",
+          "goal": "Llevarlo al producto correcto",
+          "content": [
+            "Quiz de 3 niveles: suave, medio, ahogado",
+            "Un producto por nivel",
+            "Recordatorio del 10%"
+          ]
+        },
+        {
+          "type": "split",
+          "q": "¿Ya compró?",
+          "yes": "Sí → post-compra",
+          "kv": "Placed Order zero times since starting this flow",
+          "why": "Quien ya compró sale del cupón y entra a post-compra."
+        },
+        {
+          "type": "delay",
+          "label": "2 días",
+          "kv": "Wait 2 days"
+        },
+        {
+          "type": "email",
+          "when": "E3 · día 4",
+          "subject": "Recetas para enxilar todo",
+          "preview": "Brochetas, carambola enxilada y Cherry Aperol.",
+          "goal": "Antojo y confianza antes de comprar",
+          "content": [
+            "4 recetas del sitio",
+            "El dulce que usa cada una",
+            "Reseñas de clientes"
+          ]
+        },
+        {
+          "type": "delay",
+          "label": "Día 8",
+          "kv": "Wait 4 days"
+        },
+        {
+          "type": "email",
+          "when": "E4 · día 8",
+          "subject": "Tu 10% vence en 2 días",
+          "preview": "Después ya no aplica. Elige tu bolsa hoy.",
+          "goal": "Usar la urgencia de los 10 días",
+          "content": [
+            "Cuenta regresiva",
+            "El código otra vez",
+            "Los 3 favoritos de E1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Post-compra y recompra",
+      "goal": "Reseña y la siguiente bolsa",
+      "trigger": {
+        "label": "Hace su primer pedido",
+        "kv": "Placed Order",
+        "kvFilter": "Order count equals 1"
+      },
+      "steps": [
+        {
+          "type": "delay",
+          "label": "1 día",
+          "kv": "Wait 1 day"
+        },
+        {
+          "type": "email",
+          "when": "Día 1",
+          "subject": "Tu antojo va en camino",
+          "preview": "Mientras llega: cómo prepararlos como pro.",
+          "goal": "Emoción y menos dudas de envío",
+          "content": [
+            "Qué esperar del envío nacional",
+            "2 recetas con lo que compró",
+            "WhatsApp y redes correctas"
+          ]
+        },
+        {
+          "type": "delay",
+          "label": "9 días",
+          "kv": "Wait 9 days"
+        },
+        {
+          "type": "email",
+          "when": "Día 10",
+          "subject": "¿Cuál fue tu favorito?",
+          "preview": "Cuéntanos en 1 clic y ayuda a otros a elegir.",
+          "goal": "Reseñas y contenido",
+          "content": [
+            "Reseña en 1 clic",
+            "Comparte tu receta",
+            "Etiquétanos en Instagram"
+          ]
+        },
+        {
+          "type": "delay",
+          "label": "11 días",
+          "kv": "Wait 11 days"
+        },
+        {
+          "type": "split",
+          "q": "¿Ya recompró?",
+          "yes": "Sí → sale",
+          "kv": "Placed Order zero times since starting this flow",
+          "why": "Quien ya volvió a comprar no recibe el empujón."
+        },
+        {
+          "type": "email",
+          "when": "Día 21",
+          "subject": "¿Ya se acabaron? Arma tu bundle",
+          "preview": "Elige 3 y mézclalos como quieras.",
+          "goal": "Segunda compra, ticket más alto",
+          "content": [
+            "Armador de bundle de 3",
+            "Sus favoritos primero",
+            "Envío nacional"
+          ],
+          "design": 2
+        },
+        {
+          "type": "delay",
+          "label": "7 días",
+          "kv": "Wait 7 days"
+        },
+        {
+          "type": "email",
+          "when": "Día 28",
+          "subject": "Prueba algo nuevo: Mixto Ahogado",
+          "preview": "Loops, ositos y gusanitos ahogados.",
+          "goal": "Descubrir otro producto",
+          "content": [
+            "El lanzamiento del sitio",
+            "Por qué se volvió favorito",
+            "Botón directo"
+          ],
+          "design": 0
+        }
+      ]
+    },
+    {
+      "name": "Cumpleaños",
+      "goal": "Usar la fecha que ya pide el popup",
+      "trigger": {
+        "label": "Se acerca su cumpleaños",
+        "kv": "Date property",
+        "kvFilter": "Cumpleaños · 7 días antes"
+      },
+      "steps": [
+        {
+          "type": "email",
+          "when": "7 días antes",
+          "subject": "Tu cumple viene enxilado",
+          "preview": "Un regalo para tu semana de cumpleaños.",
+          "goal": "Compra en una fecha especial",
+          "content": [
+            "Regalo de cumpleaños",
+            "Kits para festejar",
+            "Código personal"
+          ],
+          "design": 4
+        },
+        {
+          "type": "delay",
+          "label": "7 días",
+          "kv": "Wait 7 days"
+        },
+        {
+          "type": "email",
+          "when": "El día",
+          "subject": "Hoy es tu día",
+          "preview": "Tu regalo sigue esperando.",
+          "goal": "Recordar el regalo",
+          "content": [
+            "Felicitación corta",
+            "El regalo otra vez",
+            "Botón directo"
+          ]
+        },
+        {
+          "type": "delay",
+          "label": "3 días",
+          "kv": "Wait 3 days"
+        },
+        {
+          "type": "email",
+          "when": "3 días después",
+          "subject": "Último día de tu regalo",
+          "preview": "Mañana se va.",
+          "goal": "Cerrar la compra",
+          "content": [
+            "Urgencia del último día",
+            "Top 3 para regalarte",
+            "Código"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Carrito abandonado",
+      "goal": "Recupera la venta",
+      "locked": true,
+      "trigger": {
+        "label": "Inicia checkout"
+      },
+      "slots": [
+        "1 h",
+        "24 h",
+        "48 h"
+      ]
+    },
+    {
+      "name": "Navegación abandonada",
+      "goal": "Vio un dulce y no compró",
+      "locked": true,
+      "trigger": {
+        "label": "Vio un producto"
+      },
+      "slots": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "name": "Recuperación",
+      "goal": "60 días sin comprar",
+      "locked": true,
+      "trigger": {
+        "label": "Dejó de comprar"
+      },
+      "slots": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "calendar": {
+    "range": "DIC → FEB",
+    "total": 30,
+    "items": [
+      {
+        "date": "3 dic",
+        "title": "Regala antojo: kits navideños",
+        "type": "s",
+        "angle": "Kits y bundles listos para regalar."
+      },
+      {
+        "date": "6 dic",
+        "title": "Recetas navideñas enxiladas",
+        "type": "e",
+        "angle": "Las recetas del sitio, en versión fiesta."
+      },
+      {
+        "date": "10 dic",
+        "title": "Top 5 de la casa",
+        "type": "s",
+        "angle": "Ranking de los favoritos."
+      },
+      {
+        "date": "13 dic",
+        "title": "Arma tu bundle de posada",
+        "type": "s",
+        "angle": "Elige 3 para la posada."
+      },
+      {
+        "date": "17 dic",
+        "title": "Último envío antes de Navidad",
+        "type": "s",
+        "angle": "Fecha límite de envío nacional."
+      },
+      {
+        "date": "22 dic",
+        "title": "Para el intercambio",
+        "type": "s",
+        "angle": "Regalos de menos de $250."
+      },
+      {
+        "date": "2 ene",
+        "title": "Año nuevo, nuevo antojo",
+        "type": "e",
+        "angle": "Prueba un dulce que no conocías."
+      },
+      {
+        "date": "6 ene",
+        "title": "Reyes enxilados",
+        "type": "s",
+        "angle": "Segunda oportunidad de regalo."
+      },
+      {
+        "date": "13 ene",
+        "title": "Monthly bundle de enero",
+        "type": "l",
+        "angle": "El bundle del mes que promete la bienvenida."
+      }
+    ]
+  },
+  "designs": [
+    {
+      "type": "drip",
+      "ref": "Icetubs · Mid-Summer Sale",
+      "eyebrow": "Tus favoritos se dieron un buen chapuzón",
+      "titleHtml": "Mixto <span class=\"xrt\">Ahogado</span>",
+      "products": [
+        "panditas-ahogadas",
+        "mix-ahogado",
+        "gusanos-ahogados"
+      ],
+      "body": "¡Loops, ositos y gusanitos ahogados! ¿Para qué elegir si puedes tenerlos todos?",
+      "cta": "Lo quiero · $190"
+    },
+    {
+      "type": "ranking",
+      "ref": "Switch Hits · Black Friday 01–05",
+      "eyebrow": "10 dic",
+      "titleHtml": "Top 5 <span class=\"xrt\">de la casa</span>",
+      "items": [
+        {
+          "id": "tirimix",
+          "tag": "Tiritas"
+        },
+        {
+          "id": "mix-ahogado",
+          "tag": "Ahogado"
+        },
+        {
+          "id": "splashers",
+          "tag": "Gomitas"
+        },
+        {
+          "id": "watermelon",
+          "tag": "Mix"
+        },
+        {
+          "id": "jellys-picantes",
+          "tag": "Gomitas"
+        }
+      ],
+      "cta": "Ver todos"
+    },
+    {
+      "type": "bundle",
+      "ref": "Festy Bites · Volledige assortiment",
+      "eyebrow": "Día 21 · Recompra",
+      "title": "Arma tu bundle",
+      "body": "¿Ya se acabaron? Elige 3 y mézclalos como quieras.",
+      "products": [
+        "tirimix",
+        "cherry-bomb"
+      ],
+      "slots": 3,
+      "note": "2 de 3 elegidos",
+      "cta": "Completar mi bundle"
+    },
+    {
+      "type": "recipes",
+      "ref": "Icetubs · Galería @icetubs",
+      "titleHtml": "¿Tú cómo prepararías los tuyos?",
+      "body": "Recetas para enxilar todo.",
+      "recipes": [
+        {
+          "name": "Brochetas de Xile.Chile con Mixto",
+          "img": "mixto"
+        },
+        {
+          "name": "Carambola enxilada con Sandiitas",
+          "img": "jellys-picantes"
+        },
+        {
+          "name": "Cherry Aperol con Tirimix",
+          "img": "tirimix"
+        },
+        {
+          "name": "Bolitas de sandía con Ositos ahogados",
+          "img": "panditas-ahogadas"
+        }
+      ],
+      "handle": "@xile.chile",
+      "cta": "Ver todas las recetas"
+    },
+    {
+      "type": "birthday",
+      "ref": "Festy Bites · Tijd om bij te vullen",
+      "eyebrow": "7 días antes",
+      "titleHtml": "Tu cumple viene <span class=\"xrt\">enxilado</span>",
+      "img": "splashers",
+      "body": "Un regalo para tu semana de cumpleaños.",
+      "code": "CUMPLE",
+      "cta": "Abrir mi regalo"
+    },
+    {
+      "type": "quiz",
+      "ref": "Festy Bites · Welke past bij jou?",
+      "eyebrow": "E2 · Bienvenida",
+      "titleHtml": "¿Qué tan <span class=\"xrt\">enchilado</span> eres?",
+      "options": [
+        {
+          "id": "xtreme",
+          "label": "Suave",
+          "heat": 30
+        },
+        {
+          "id": "mixto",
+          "label": "Medio",
+          "heat": 62
+        },
+        {
+          "id": "mix-ahogado",
+          "label": "Ahogado",
+          "heat": 96
+        }
+      ],
+      "cta": "Descubrir el mío"
+    },
+    {
+      "type": "sticker",
+      "ref": "Festy Bites · Welkom bij FestyBites",
+      "titleHtml": "Regala <span class=\"xrt\">antojo</span>",
+      "img": "vales-mix",
+      "badge": "KITS",
+      "badgeSub": "NAVIDAD",
+      "body": "Kits y bundles con envío a todo México.",
+      "cta": "Ver kits",
+      "products": [
+        "vales-mix",
+        "berry-mix",
+        "tiritas-manzana-fresa"
+      ]
+    }
+  ],
+  "moreDesigns": 23,
+  "designsH": 700,
+  "klaviyo": {
+    "flow": 1,
+    "sideStep": 6,
+    "sender": "Xile.Chile · contacto@xilechile.com",
+    "campaign": {
+      "name": "Regala antojo · 3 dic",
+      "recipients": [
+        "Suscriptores · Popup 10%",
+        "Clientes"
+      ],
+      "exclude": [
+        "Compró en los últimos 7 días"
+      ],
+      "subject": "Regala antojo (y quédate uno)",
+      "preview": "Kits y bundles con envío nacional.",
+      "sendTime": "Thu, Dec 3, 2026 · 12:00 PM (CST)",
+      "sendShort": "jueves 3 dic, 12:00",
+      "design": {
+        "type": "sticker",
+        "titleHtml": "Regala <span class=\"xrt\">antojo</span>",
+        "img": "vales-mix",
+        "badge": "KITS",
+        "badgeSub": "NAVIDAD",
+        "body": "Kits y bundles con envío a todo México.",
+        "cta": "Ver kits",
+        "products": [
+          "vales-mix",
+          "berry-mix",
+          "tiritas-manzana-fresa"
+        ]
+      }
+    }
+  },
+  "plan": {
+    "title": "Diciembre arma la base, enero crea el hábito, febrero lo multiplica",
+    "months": [
+      {
+        "name": "Diciembre: base",
+        "weeks": "Semanas 1 a 4",
+        "items": [
+          "Bienvenida de 4 correos",
+          "Post-compra y recompra",
+          "10 campañas de Navidad",
+          "Bundles de temporada"
+        ]
+      },
+      {
+        "name": "Enero: hábito",
+        "weeks": "Semanas 5 a 8",
+        "items": [
+          "Flujo de cumpleaños",
+          "Monthly bundle de enero",
+          "Carrito y navegación abandonada",
+          "10 campañas"
+        ],
+        "focus": true
+      },
+      {
+        "name": "Febrero: más bolsas",
+        "weeks": "Semanas 9 a 12",
+        "items": [
+          "Recuperación a 60 días",
+          "San Valentín enxilado",
+          "Quiz de nivel de enchilado",
+          "Revisión de resultados"
+        ]
+      }
+    ],
+    "gate": {
+      "t": "Antes de las campañas de enero",
+      "s": "Bienvenida y post-compra ya enviando"
+    },
+    "metrics": [
+      "Ingreso por flujo y campaña",
+      "Recompra a 30 días",
+      "Uso del cupón de bienvenida",
+      "Cumpleaños capturados",
+      "Entregabilidad y bajas"
+    ]
+  },
+  "next": [
+    "Flujos 4, 5 y 6 a detalle",
+    "21 campañas más del calendario",
+    "23 diseños más en marca",
+    "Proyección con tus números de Klaviyo",
+    "Auditoría completa de tu cuenta"
+  ]
+}

@@ -13,7 +13,7 @@ if (!slug) { console.error('Usage: node scripts/shots.mjs <slug>'); process.exit
 const page = pathToFileURL(join(root, 'docs', slug, 'index.html')).href;
 const out = join(root, 'docs', slug, 'shots');
 mkdirSync(out, { recursive: true });
-const views = { overview: 'final', audit: 'final-audit', flows: 'final-flows', klaviyo: 'final-klaviyo', campaign: 'final-campaign', plan: 'final-plan' };
+const views = { overview: 'final', audit: 'final-audit', flows: 'final-flows', klaviyo: 'final-klaviyo', campaign: 'final-campaign', plan: 'final-plan', designs: 'final-designs' };
 for (const [name, hash] of Object.entries(views)) {
   const png = join(out, `${name}.png`);
   screenshot(`${page}#${hash}`, png, { width: 1440, height: 900, scale: 1.5, wait: 5000 });

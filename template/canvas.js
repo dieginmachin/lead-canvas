@@ -11,6 +11,7 @@ const REFOLLOW_MS = D.refollowMs || 4000;
 
 /* ---------- brand tokens + copy ---------- */
 const rootStyle = document.documentElement.style;
+if (window.LCDesigns) window.LCDesigns.applyBrand(B);
 if (B.colors) { if (B.colors.ink) rootStyle.setProperty('--ink', B.colors.ink); if (B.colors.accent) rootStyle.setProperty('--red', B.colors.accent); if (B.colors.gold) rootStyle.setProperty('--gold', B.colors.gold); if (B.colors.bone) rootStyle.setProperty('--bone', B.colors.bone); }
 $('fileName').textContent = B.name + ' · Estrategia de email';
 document.querySelector('.crumb .path').textContent = ((window.STUDIO && window.STUDIO.name) || 'Email Studio') + ' / ';
@@ -22,13 +23,25 @@ $('sideNote').textContent = 'Lo armó ' + ((window.STUDIO && window.STUDIO.name)
 
 /* ---------- layout ---------- */
 const flowsH = 96 + D.flows.reduce((h, f) => h + (f.locked ? 92 : 118) + 12, 0);
+const f2H = (D.audit && D.audit.frameH) || 660;
+const manyDesigns = D.designs.length > 3;
+const row2 = 60 + Math.max(f2H, 560) + 100;
 const L = {
-  f1: [40, 60, 360, 500], f2: [440, 60, 800, 660], f3: [1280, 60, 360, 500], f4: [1680, 60, 1080, 560],
-  f5: [40, 820, 1600, flowsH], f6: [1680, 820, 1080, 820],
+  f1: [40, 60, 360, 500], f2: [440, 60, 800, f2H], f3: [1280, 60, 360, 500], f4: [1680, 60, 1080, 560],
+  f5: [40, row2, 1600, flowsH], f6: [1680, row2, 1080, 820],
 };
-const row3 = Math.max(820 + flowsH, 1640) + 80;
+const row3 = Math.max(row2 + flowsH, row2 + 820) + 80;
 L.f7 = [40, row3, 1000, 600]; L.f8 = [1080, row3, 1100, 400]; L.f9 = [2220, row3, 540, 340];
-const W = 2800, H = row3 + 640;
+let H = row3 + 640;
+if (manyDesigns) {
+  // Designs get their own full-width gallery row; the plan moves to the top-right slot.
+  L.f8 = [1680, 60, 1080, 420];
+  L.f9 = [1080, row3, 540, 340];
+  const gH = (D.designsH || 900);
+  L.f4 = [40, row3 + 680, 2720, gH];
+  H = row3 + 680 + gH + 80;
+}
+const W = 2800;
 const world = $('world'); world.style.width = W + 'px'; world.style.height = H + 'px';
 
 function frame(id, name, label, inner) {
@@ -40,6 +53,7 @@ const logo = () => '<img src="' + esc(B.logo) + '" alt="' + esc(B.name) + '">';
 
 /* ---------- email mocks ---------- */
 function mail(d, k) {
+  if (window.LCDesigns && window.LCDesigns.has(d.type)) return window.LCDesigns.render(d, { esc, prod, K, k, B, tip: typeof tip === 'function' ? tip : null });
   const kk = k ? K(k, 'mail' + (d.type === 'launch' ? ' dark' : '')) : ' class="mail' + (d.type === 'launch' ? ' dark' : '') + '"';
   const sub = (s) => (k ? K(k + s) : '');
   if (d.type === 'launch') {
@@ -92,7 +106,7 @@ for (let i = 0; i < nCal; i++) {
 }
 html += frame('f3', '03 · ' + nCal + ' campañas', '03 · ' + nCal + ' campañas', '<div class="cal"><div' + K('c-hd', 'fh') + '><h3>' + nCal + ' campañas</h3><small>' + esc(C.range) + '</small></div><div' + K('c-lg', 'legend') + '><span style="--c:var(--red)">Venta</span><span style="--c:var(--gold)">Educación</span><span style="--c:var(--ink)">Lanzamiento</span></div><div class="grid">' + cal + '</div><div' + K('c-lock', 'calock') + '>🔒 <span><b>' + (nCal - nCalShown) + ' campañas más</b> listas para revisar juntos</span></div></div>');
 
-html += frame('f4', '04 · Diseños', '04 · Diseños en marca', '<div class="dz">' + D.designs.map((d, i) => mail(d, 'm' + i)).join('') + '<div' + K('m-more', 'lockd') + '><div class="st"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="ov"><b>+' + (D.moreDesigns || 0) + '</b><span>diseños más, listos para revisar en la llamada</span></div></div></div>');
+html += frame('f4', '04 · Diseños', manyDesigns ? '04 · Diseños en marca · re-skins de la librería de templates' : '04 · Diseños en marca', '<div class="dz">' + D.designs.map((d, i) => mail(d, 'm' + i)).join('') + '<div' + K('m-more', 'lockd') + '><div class="st"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="ov"><b>+' + (D.moreDesigns || 0) + '</b><span>diseños más, listos para revisar en la llamada</span></div></div></div>');
 
 /* flows */
 function laneHTML(f, li) {
@@ -209,7 +223,8 @@ if (locked.length) st('lead', locked, 'dejó ' + locked.length + ' flujos más p
 st('copy', ['c-hd', 'c-lg'], 'abrió el calendario: venta, educación y lanzamiento', { sel: 'c-hd', layer: 'Calendario' });
 for (let i = 0; i < nCalShown; i += 3) st('copy', [0, 1, 2].map((d) => 'c' + (i + d)).filter((k, d) => i + d < nCalShown), 'escribió ' + C.items.slice(i, i + 3).map((x) => x.title.toLowerCase()).join(', '));
 st('copy', Array.from({ length: nCal - nCalShown }, (_, i) => 'c' + (nCalShown + i)).concat(['c-lock']), 'dejó ' + (nCal - nCalShown) + ' campañas más en borrador', { sel: 'c-lock' });
-D.designs.forEach((d, i) => st('maker', ['m' + i, 'm' + i + '-h', 'm' + i + '-cta', 'm' + i + '-pg', 'm' + i + '-pr'], 'diseñó “' + d.title + '” en marca', { sel: 'm' + i, layer: 'Email · ' + d.title }));
+const dTitle = (d) => d.title || String(d.titleHtml || '').replace(/<[^>]+>/g, '');
+D.designs.forEach((d, i) => st('maker', ['m' + i, 'm' + i + '-h', 'm' + i + '-cta', 'm' + i + '-pg', 'm' + i + '-pr'], 'diseñó “' + dTitle(d) + '”' + (d.ref ? ' sobre el template ' + d.ref : ' en marca'), { sel: 'm' + i, layer: 'Email · ' + dTitle(d) }));
 st('maker', 'm-more', 'apiló ' + (D.moreDesigns || 0) + ' diseños más para la llamada');
 st('maker', ['kf-top', 'kf-t'], 'creó el flujo en Klaviyo: ' + KF.trigger.kv + (KF.trigger.kvFilter ? ' · ' + KF.trigger.kvFilter : ''), { sel: 'kf-t', say: 'Conectando Klaviyo', layer: 'Klaviyo · flujo' });
 for (let i = 0; i < kvKeys.length; i += 2) {
@@ -334,7 +349,7 @@ world.addEventListener('mouseout', (e) => { const el = e.target.closest('[data-t
 /* ---------- multiplayer helpers ---------- */
 function q(k) { return world.querySelector('[data-k="' + k + '"]') || document.getElementById(k); }
 function pos(el) {
-  if (el.closest('.thumb .mail,.cpv .mail') || el.closest('#theirMail')) { const r = el.getBoundingClientRect(), w = world.getBoundingClientRect(); return { x: (r.left - w.left) / cam.z, y: (r.top - w.top) / cam.z, w: r.width / cam.z, h: r.height / cam.z }; }
+  if (el.closest('.thumb .mail,.cpv .mail,.thumb .x,.cpv .x') || el.closest('#theirMail')) { const r = el.getBoundingClientRect(), w = world.getBoundingClientRect(); return { x: (r.left - w.left) / cam.z, y: (r.top - w.top) / cam.z, w: r.width / cam.z, h: r.height / cam.z }; }
   let x = 0, y = 0, e = el; while (e && e !== world) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
   return { x, y, w: el.offsetWidth, h: el.offsetHeight };
 }
