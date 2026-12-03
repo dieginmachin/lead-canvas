@@ -17,7 +17,7 @@ Images live in `leads/<slug>/img/` and are referenced as `img/<file>`.
 | `flows` | Unlocked flows have `name`, `goal`, `trigger` `{ label, kv, kvFilter }` and `steps`. Locked flows have `locked: true`, `trigger.label`, `slots` |
 | `flows[].steps[]` | `email` `{ when, subject, preview, goal, content[], design? }` · `delay` `{ label, kv }` · `split` `{ q, yes, kv, why }` · `exit` `{ label }`. `kv` is the Klaviyo wording shown on hover and in the Klaviyo frame |
 | `calendar` | `range`, `total` (e.g. 30), `items` (the visible ones: `{ date, title, type: s/e/l, angle }`). The rest show as drafts |
-| `designs` | 3 email mocks. Types: `grid` `{ eyebrow, title, body?, cta, products[], code? }`, `launch` `{ ann, img, eyebrow, title, cta }`, `progress` `{ eyebrow, title, img, progress { left, right, pct }, cta }` |
+| `designs` | 3 email mocks. Types: `grid` `{ eyebrow, title, body?, cta, products[], code? }`, `launch` `{ ann, img, eyebrow, title, cta }`, `progress` `{ eyebrow, title, img, progress { left, right, pct }, cta }`, `custom` `{ src: "img/<name>.png", title, ref? }` (a bespoke design rendered with `scripts/design-to-png.mjs`; see `DESIGN.md`). Final designs should be `custom` |
 | `moreDesigns` | Number on the locked "+N designs" card |
 | `klaviyo` | `flow` (index of the flow to show built in Klaviyo), `sideStep` (index of the step whose email shows in the side panel), `sender`, `campaign` `{ name, recipients[], exclude[], subject, preview, sendTime, sendShort, design }` |
 | `plan` | `title`, `months` (3 × `{ name, weeks, items[], focus? }`), `gate` `{ t, s }`, `metrics[]` |

@@ -39,6 +39,7 @@ function page(d, imgUrl) {
   data.brand.logo = fix(data.brand.logo);
   for (const p of Object.values(data.products)) p.img = fix(p.img);
   if (data.audit) data.audit.image = fix(data.audit.image);
+  for (const x of data.designs || []) if (x.src) x.src = fix(x.src);
   const base = (cfg.baseUrl || '').replace(/\/$/, '');
   const url = `${base}/${d.slug}/`;
   const og = base ? [

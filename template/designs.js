@@ -2,7 +2,7 @@
    Each lead.json design may set "ref" (template it was re-skinned from), shown as a tag and on hover. */
 (function () {
 'use strict';
-const TYPES = ['sticker', 'drip', 'ranking', 'bundle', 'recipes', 'birthday', 'quiz'];
+const TYPES = ['sticker', 'drip', 'ranking', 'bundle', 'recipes', 'birthday', 'quiz', 'custom'];
 function waves(colors, n) {
   let p = '';
   for (let i = 0; i < n; i++) {
@@ -56,6 +56,9 @@ function render(d, c) {
       inner = head + '<div class="xpad" style="padding-top:26px"><div class="conf"></div><span class="eb" style="color:' + R[1] + ';position:relative">' + esc(d.eyebrow || '') + '</span>' + title(' style="position:relative"') + '<div class="gift"><span class="bow">🎀</span>' + img(d.img) + '</div><p class="xp" style="position:relative">' + esc(d.body || '') + '</p>' +
         (d.code ? '<div class="xcode" style="position:relative">' + esc(d.code) + '<span class="rd dk" style="width:40px;height:10px"></span></div>' : '') + '<span style="position:relative">' + cta() + '</span></div>' + foot;
       break;
+    case 'custom':
+      inner = '<img class="xfull" src="' + esc(d.src) + '" alt="' + esc(d.title || B.name) + '">';
+      break;
     case 'quiz':
       inner = head + '<div class="xpad">' + '<span class="eb" style="color:' + R[1] + '">' + esc(d.eyebrow || '') + '</span>' + title() + '<div' + (k ? K(k + '-pg', 'opts') : ' class="opts"') + '>' +
         (d.options || []).map((o) => '<div class="opt">' + img(o.id) + '<div><b>' + esc(o.label) + '</b><small>' + esc(prod(o.id).name) + ' · ' + esc(prod(o.id).price) + '</small><div class="bar"><i style="width:' + Number(o.heat || 30) + '%"></i></div></div></div>').join('') +
@@ -63,14 +66,15 @@ function render(d, c) {
       break;
   }
   const cls = 'x x-' + (d.type === 'birthday' ? 'bday' : d.type === 'ranking' ? 'rank' : d.type);
-  const tipAttr = c.tip && d.ref ? c.tip({ tg: 'Re-skin de la librería', h: d.ref, pv: d.why || 'Estructura de un template aprobado, con la marca, los productos y el tono de ' + B.name + '.' }) : '';
-  return '<article' + (k ? K(k, cls) : ' class="' + cls + '"') + tipAttr + '>' + (d.ref ? '<span class="xtag">Re-skin · ' + esc(d.ref) + '</span>' : '') + '<div class="xin">' + inner + '</div></article>';
+  const tipAttr = c.tip && d.ref ? c.tip({ tg: d.type === 'custom' ? 'Diseño a medida' : 'Re-skin de la librería', h: d.ref, pv: d.why || 'Estructura de un template aprobado, con la marca, los productos y el tono de ' + B.name + '.' }) : '';
+  return '<article' + (k ? K(k, cls) : ' class="' + cls + '"') + tipAttr + '>' + (d.ref ? '<span class="xtag">' + (d.type === 'custom' ? 'Ref · ' : 'Re-skin · ') + esc(d.ref) + '</span>' : '') + '<div class="xin">' + inner + '</div></article>';
 }
 function applyBrand(B) {
   const S = B.style || {}; const r = document.documentElement.style;
   (S.rainbow || []).forEach((c, i) => r.setProperty('--b-r' + (i + 1), c));
   if (S.dark) r.setProperty('--b-dark', S.dark);
   if (S.pop) r.setProperty('--b-pop', S.pop);
+  if (S.popInk) r.setProperty('--b-pop-ink', S.popInk);
   if (S.font) {
     r.setProperty('--b-font', '"' + S.font + '","Figtree",sans-serif');
     const l = document.createElement('link'); l.rel = 'stylesheet';

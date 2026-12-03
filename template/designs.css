@@ -10,7 +10,7 @@
 .xh img{height:20px;width:auto}
 .xbig{font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;margin:0}
 .xp{font-size:11px;line-height:1.45;color:#cfcfcf;margin:0}
-.xcta{display:inline-block;background:var(--b-pop);color:#fff;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:999px}
+.xcta{display:inline-block;background:var(--b-pop);color:var(--b-pop-ink,#fff);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:999px}
 .xcta.blk{background:#0b0b0b;color:#fff}
 .xcta.wht{background:#fff;color:#0b0b0b}
 .xpad{padding:18px 16px;display:grid;gap:11px;justify-items:center;position:relative}
@@ -108,3 +108,7 @@ html.shot .x *{animation:none!important}
 .x-drip .trio{margin-top:-46px;margin-bottom:4px}
 .x-drip .trio img:nth-child(2){transform:translateY(-6px)}
 .x-drip .bot{padding-top:0}
+
+/* custom: a bespoke design rendered from leads/<slug>/designs/*.html (see DESIGN.md) */
+.x-custom{background:#fff}
+.x-custom .xfull{display:block;width:100%;height:auto}

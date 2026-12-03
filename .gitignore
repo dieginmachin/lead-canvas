@@ -4,3 +4,6 @@ node_modules/
 .claude/
 _scratch/
 preview/
+
+# reference emails from other brands (DESIGN.md): never public
+leads/*/refs/

@@ -29,6 +29,15 @@ node scripts/install-skill.mjs
 
 The last command installs the Claude Code skill, so in any session you can say "haz el lead canvas para <marca>" and Claude follows `skill/lead-canvas/SKILL.md`.
 
+## Designs that don't look generic
+
+The 3 email designs are what the lead judges you on, so the skill follows [`DESIGN.md`](DESIGN.md) every time:
+
+1. **Art direction first.** A short brief per lead: voice in 3 words, the brand's signature move, real palette and fonts, and a different job for each email.
+2. **References.** 3 to 5 emails from other brands in the same space plus the lead's own. For each one Claude tells you what it's taking ("Taking: the cut-out hero on a flat colour").
+3. **2 to 3 design rounds.** Each design is HTML rendered to PNG (`node scripts/design-to-png.mjs <slug>`). After each round Claude scores it on on-brand, hierarchy, originality and clarity, fixes the 3 weakest things and shows you the screenshots.
+4. **Finish in Figma.** The same designs land in Figma as editable frames (auto layout, real text, brand styles, images as fills) so you can polish them yourself. Connect the Figma connector in Claude Code first (`/mcp`).
+
 ## Never used a terminal? Start here
 
 You need a Mac or Windows PC, a paid Claude plan (Pro, Max or Team; Claude Code isn't in the free plan) and a free GitHub account. You do this once. After that, each lead is one sentence.
@@ -49,7 +58,7 @@ You need a Mac or Windows PC, a paid Claude plan (Pro, Max or Team; Claude Code 
    ```
 6. **Open Claude and put your studio on it.** Run `claude` (the first time it opens your browser to log in), then tell it: *Set up canvas.config.json: my studio is Acme Studio, acmestudio.com, my booking link is https://cal.com/acme/30min and my GitHub username is YOUR-NAME*.
 7. **Turn on your public links.** On GitHub, open your fork → Settings → Pages → Deploy from a branch → `main` and `/docs` → Save.
-8. **Make your first canvas.** Tell Claude: *make the lead canvas for theirbrand.com*. It reads the site, asks which email to subscribe with, builds the canvas, shows you the screenshots and asks before publishing. Your link is `https://YOUR-NAME.github.io/lead-canvas/theirbrand/`. For a list of leads, see the batch section below.
+8. **Make your first canvas.** Tell Claude: *make the lead canvas for theirbrand.com*. It reads the site, asks which email to subscribe with, gathers references, designs 2 to 3 rounds (showing you each one), builds the canvas, puts the designs in Figma for you to edit and asks before publishing. Your link is `https://YOUR-NAME.github.io/lead-canvas/theirbrand/`. For a list of leads, see the batch section below.
 
 **If something goes wrong:** "command not found: claude" means you need to open a new terminal, or run step 2 again. "node: command not found" means Node didn't install; download the LTS again. A link that shows 404 usually needs a minute or two for GitHub Pages; Settings → Pages should say "Your site is live".
 
